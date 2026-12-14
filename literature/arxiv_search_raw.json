@@ -1,0 +1,1243 @@
+{
+  "hierarchical multi-agent LLM task decomposition": [
+    {
+      "title": "A Survey of Multi-Agent Deep Reinforcement Learning with Communication",
+      "authors": [
+        "Changxi Zhu",
+        "Mehdi Dastani",
+        "Shihan Wang"
+      ],
+      "year": 2022,
+      "arxiv_id": "2203.08975v2",
+      "summary": "Communication is an effective mechanism for coordinating the behaviors of multiple agents, broadening their views of the environment, and to support their collaborations. In the field of multi-agent deep reinforcement learning (MADRL), agents can improve the overall learning performance and achieve their objectives by communication. Agents can communicate various types of messages, either to all agents or to specific agent groups, or conditioned on specific constraints. With the growing body of ",
+      "url": "http://arxiv.org/abs/2203.08975v2"
+    },
+    {
+      "title": "Model-Free Optimal Control of Linear Multi-Agent Systems via Decomposition and Hierarchical Approximation",
+      "authors": [
+        "Gangshan Jing",
+        "He Bai",
+        "Jemin George",
+        "Aranya Chakrabortty"
+      ],
+      "year": 2020,
+      "arxiv_id": "2008.06604v2",
+      "summary": "Designing the optimal linear quadratic regulator (LQR) for a large-scale multi-agent system (MAS) is time-consuming since it involves solving a large-size matrix Riccati equation. The situation is further exasperated when the design needs to be done in a model-free way using schemes such as reinforcement learning (RL). To reduce this computational complexity, we decompose the large-scale LQR design problem into multiple smaller-size LQR design problems. We consider the objective function to be s",
+      "url": "http://arxiv.org/abs/2008.06604v2"
+    },
+    {
+      "title": "A Methodology to Engineer and Validate Dynamic Multi-level Multi-agent Based Simulations",
+      "authors": [
+        "Jean-Baptiste Soyez",
+        "Gildas Morvan",
+        "Daniel Dupont",
+        "Rochdi Merzouki"
+      ],
+      "year": 2013,
+      "arxiv_id": "1311.5108v1",
+      "summary": "This article proposes a methodology to model and simulate complex systems, based on IRM4MLS, a generic agent-based meta-model able to deal with multi-level systems. This methodology permits the engineering of dynamic multi-level agent-based models, to represent complex systems over several scales and domains of interest. Its goal is to simulate a phenomenon using dynamically the lightest representation to save computer resources without loss of information. This methodology is based on two mecha",
+      "url": "http://arxiv.org/abs/1311.5108v1"
+    },
+    {
+      "title": "Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claude Code",
+      "authors": [
+        "Muhammad Haseeb"
+      ],
+      "year": 2025,
+      "arxiv_id": "2508.08322v1",
+      "summary": "Large Language Models (LLMs) have shown promise in automating code generation and software engineering tasks, yet they often struggle with complex, multi-file projects due to context limitations and knowledge gaps. We propose a novel context engineering workflow that combines multiple AI components: an Intent Translator (GPT-5) for clarifying user requirements, an Elicit-powered semantic literature retrieval for injecting domain knowledge, NotebookLM-based document synthesis for contextual under",
+      "url": "http://arxiv.org/abs/2508.08322v1"
+    },
+    {
+      "title": "Project Synapse: A Hierarchical Multi-Agent Framework with Hybrid Memory for Autonomous Resolution of Last-Mile Delivery Disruptions",
+      "authors": [
+        "Arin Gopalan Yadav",
+        "Varad Dherange",
+        "Kumar Shivam"
+      ],
+      "year": 2026,
+      "arxiv_id": "2601.08156v1",
+      "summary": "This paper introduces Project Synapse, a novel agentic framework designed for the autonomous resolution of last-mile delivery disruptions. Synapse employs a hierarchical multi-agent architecture in which a central Resolution Supervisor agent performs strategic task decomposition and delegates subtasks to specialized worker agents responsible for tactical execution. The system is orchestrated using LangGraph to manage complex and cyclical workflows. To validate the framework, a benchmark dataset ",
+      "url": "http://arxiv.org/abs/2601.08156v1"
+    },
+    {
+      "title": "Augmenting the action space with conventions to improve multi-agent cooperation in Hanabi",
+      "authors": [
+        "F. Bredell",
+        "H. A. Engelbrecht",
+        "J. C. Schoeman"
+      ],
+      "year": 2024,
+      "arxiv_id": "2412.06333v3",
+      "summary": "The card game Hanabi is considered a strong medium for the testing and development of multi-agent reinforcement learning (MARL) algorithms, due to its cooperative nature, partial observability, limited communication and remarkable complexity. Previous research efforts have explored the capabilities of MARL algorithms within Hanabi, focusing largely on advanced architecture design and algorithmic manipulations to achieve state-of-the-art performance for various number of cooperators. However, thi",
+      "url": "http://arxiv.org/abs/2412.06333v3"
+    },
+    {
+      "title": "Learning Reward Machines in Cooperative Multi-Agent Tasks",
+      "authors": [
+        "Leo Ardon",
+        "Daniel Furelos-Blanco",
+        "Alessandra Russo"
+      ],
+      "year": 2023,
+      "arxiv_id": "2303.14061v4",
+      "summary": "This paper presents a novel approach to Multi-Agent Reinforcement Learning (MARL) that combines cooperative task decomposition with the learning of reward machines (RMs) encoding the structure of the sub-tasks. The proposed method helps deal with the non-Markovian nature of the rewards in partially observable environments and improves the interpretability of the learnt policies required to complete the cooperative task. The RMs associated with each sub-task are learnt in a decentralised manner a",
+      "url": "http://arxiv.org/abs/2303.14061v4"
+    },
+    {
+      "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+      "authors": [
+        "Weizhou Shen",
+        "Chenliang Li",
+        "Hongzhan Chen",
+        "Ming Yan",
+        "Xiaojun Quan",
+        "Hehong Chen"
+      ],
+      "year": 2024,
+      "arxiv_id": "2401.07324v3",
+      "summary": "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion. The challenge of tool use demands that LLMs not only understand user queries and generate answers accurately but also excel in task planning, tool invocation, and result summarization. While traditional works focus on training a single LLM with all these capabilities, performance ",
+      "url": "http://arxiv.org/abs/2401.07324v3"
+    },
+    {
+      "title": "AOAD-MAT: Transformer-based multi-agent deep reinforcement learning model considering agents' order of action decisions",
+      "authors": [
+        "Shota Takayama",
+        "Katsuhide Fujita"
+      ],
+      "year": 2025,
+      "arxiv_id": "2510.13343v1",
+      "summary": "Multi-agent reinforcement learning focuses on training the behaviors of multiple learning agents that coexist in a shared environment. Recently, MARL models, such as the Multi-Agent Transformer (MAT) and ACtion dEpendent deep Q-learning (ACE), have significantly improved performance by leveraging sequential decision-making processes. Although these models can enhance performance, they do not explicitly consider the importance of the order in which agents make decisions. In this paper, we propose",
+      "url": "http://arxiv.org/abs/2510.13343v1"
+    },
+    {
+      "title": "MedAide: Information Fusion and Anatomy of Medical Intents via LLM-based Agent Collaboration",
+      "authors": [
+        "Dingkang Yang",
+        "Jinjie Wei",
+        "Mingcheng Li",
+        "Jiyao Liu",
+        "Lihao Liu",
+        "Ming Hu"
+      ],
+      "year": 2024,
+      "arxiv_id": "2410.12532v3",
+      "summary": "In healthcare intelligence, the ability to fuse heterogeneous, multi-intent information from diverse clinical sources is fundamental to building reliable decision-making systems. Large Language Model (LLM)-driven information interaction systems currently showing potential promise in the healthcare domain. Nevertheless, they often suffer from information redundancy and coupling when dealing with complex medical intents, leading to severe hallucinations and performance bottlenecks. To this end, we",
+      "url": "http://arxiv.org/abs/2410.12532v3"
+    },
+    {
+      "title": "From Model-Based Screening to Data-Driven Surrogates: A Multi-Stage Workflow for Exploring Stochastic Agent-Based Models",
+      "authors": [
+        "Paul Saves",
+        "Matthieu Mastio",
+        "Nicolas Verstaevel",
+        "Benoit Gaudou"
+      ],
+      "year": 2026,
+      "arxiv_id": "2604.03350v1",
+      "summary": "Systematic exploration of Agent-Based Models (ABMs) is challenged by the curse of dimensionality and their inherent stochasticity. We present a multi-stage pipeline integrating the systematic design of experiments with machine learning surrogates. Using a predator-prey case study, our methodology proceeds in two steps. First, an automated model-based screening identifies dominant variables, assesses outcome variability, and segments the parameter space. Second, we train Machine Learning models t",
+      "url": "http://arxiv.org/abs/2604.03350v1"
+    },
+    {
+      "title": "MORPH: Self-Organising Multi-Robot Task Allocation via Neuroplasticity-Inspired Adaptive Topology",
+      "authors": [
+        "Xuezhi Niu",
+        "Didem G\u00fcrd\u00fcr Broo"
+      ],
+      "year": 2026,
+      "arxiv_id": "2609.32745v1",
+      "summary": "Multi-robot task allocation (MRTA) in dynamic environments faces a fundamental tension: effective coordination requires learned structure, but that structure must adapt when conditions change. Existing methods resolve this by assuming prior task knowledge, a utility function, a cost matrix, or a trained policy making them brittle when deployed without such knowledge or when task distributions shift. We present MORPH(Multi-agent Online Rewiring through Plasticity-guided Hierarchy), a training-fre",
+      "url": "http://arxiv.org/abs/2609.32745v1"
+    }
+  ],
+  "LLM multi-agent routing dispatcher task assignment": [
+    {
+      "title": "A Survey of Multi-Agent Deep Reinforcement Learning with Communication",
+      "authors": [
+        "Changxi Zhu",
+        "Mehdi Dastani",
+        "Shihan Wang"
+      ],
+      "year": 2022,
+      "arxiv_id": "2203.08975v2",
+      "summary": "Communication is an effective mechanism for coordinating the behaviors of multiple agents, broadening their views of the environment, and to support their collaborations. In the field of multi-agent deep reinforcement learning (MADRL), agents can improve the overall learning performance and achieve their objectives by communication. Agents can communicate various types of messages, either to all agents or to specific agent groups, or conditioned on specific constraints. With the growing body of ",
+      "url": "http://arxiv.org/abs/2203.08975v2"
+    },
+    {
+      "title": "A Methodology to Engineer and Validate Dynamic Multi-level Multi-agent Based Simulations",
+      "authors": [
+        "Jean-Baptiste Soyez",
+        "Gildas Morvan",
+        "Daniel Dupont",
+        "Rochdi Merzouki"
+      ],
+      "year": 2013,
+      "arxiv_id": "1311.5108v1",
+      "summary": "This article proposes a methodology to model and simulate complex systems, based on IRM4MLS, a generic agent-based meta-model able to deal with multi-level systems. This methodology permits the engineering of dynamic multi-level agent-based models, to represent complex systems over several scales and domains of interest. Its goal is to simulate a phenomenon using dynamically the lightest representation to save computer resources without loss of information. This methodology is based on two mecha",
+      "url": "http://arxiv.org/abs/1311.5108v1"
+    },
+    {
+      "title": "Robust Multi-Agent Task Assignment in Failure-Prone and Adversarial Environments",
+      "authors": [
+        "Russell Schwartz",
+        "Pratap Tokekar"
+      ],
+      "year": 2020,
+      "arxiv_id": "2007.00100v1",
+      "summary": "The problem of assigning agents to tasks is a central computational challenge in many multi-agent autonomous systems. However, in the real world, agents are not always perfect and may fail due to a number of reasons. A motivating application is where the agents are robots that operate in the physical world and are susceptible to failures. This paper studies the problem of Robust Multi-Agent Task Assignment, which seeks to find an assignment that maximizes overall system performance while account",
+      "url": "http://arxiv.org/abs/2007.00100v1"
+    },
+    {
+      "title": "Augmenting the action space with conventions to improve multi-agent cooperation in Hanabi",
+      "authors": [
+        "F. Bredell",
+        "H. A. Engelbrecht",
+        "J. C. Schoeman"
+      ],
+      "year": 2024,
+      "arxiv_id": "2412.06333v3",
+      "summary": "The card game Hanabi is considered a strong medium for the testing and development of multi-agent reinforcement learning (MARL) algorithms, due to its cooperative nature, partial observability, limited communication and remarkable complexity. Previous research efforts have explored the capabilities of MARL algorithms within Hanabi, focusing largely on advanced architecture design and algorithmic manipulations to achieve state-of-the-art performance for various number of cooperators. However, thi",
+      "url": "http://arxiv.org/abs/2412.06333v3"
+    },
+    {
+      "title": "Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claude Code",
+      "authors": [
+        "Muhammad Haseeb"
+      ],
+      "year": 2025,
+      "arxiv_id": "2508.08322v1",
+      "summary": "Large Language Models (LLMs) have shown promise in automating code generation and software engineering tasks, yet they often struggle with complex, multi-file projects due to context limitations and knowledge gaps. We propose a novel context engineering workflow that combines multiple AI components: an Intent Translator (GPT-5) for clarifying user requirements, an Elicit-powered semantic literature retrieval for injecting domain knowledge, NotebookLM-based document synthesis for contextual under",
+      "url": "http://arxiv.org/abs/2508.08322v1"
+    },
+    {
+      "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+      "authors": [
+        "Weizhou Shen",
+        "Chenliang Li",
+        "Hongzhan Chen",
+        "Ming Yan",
+        "Xiaojun Quan",
+        "Hehong Chen"
+      ],
+      "year": 2024,
+      "arxiv_id": "2401.07324v3",
+      "summary": "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion. The challenge of tool use demands that LLMs not only understand user queries and generate answers accurately but also excel in task planning, tool invocation, and result summarization. While traditional works focus on training a single LLM with all these capabilities, performance ",
+      "url": "http://arxiv.org/abs/2401.07324v3"
+    },
+    {
+      "title": "AOAD-MAT: Transformer-based multi-agent deep reinforcement learning model considering agents' order of action decisions",
+      "authors": [
+        "Shota Takayama",
+        "Katsuhide Fujita"
+      ],
+      "year": 2025,
+      "arxiv_id": "2510.13343v1",
+      "summary": "Multi-agent reinforcement learning focuses on training the behaviors of multiple learning agents that coexist in a shared environment. Recently, MARL models, such as the Multi-Agent Transformer (MAT) and ACtion dEpendent deep Q-learning (ACE), have significantly improved performance by leveraging sequential decision-making processes. Although these models can enhance performance, they do not explicitly consider the importance of the order in which agents make decisions. In this paper, we propose",
+      "url": "http://arxiv.org/abs/2510.13343v1"
+    },
+    {
+      "title": "ProgRouter: Online Progress-Guided Orchestration for Multi-Agent LLM Workflows under Quality-Cost Tradeoffs",
+      "authors": [
+        "Songyuan Li",
+        "Ahmed M. Abdelmoniem",
+        "Shiqiang Wang"
+      ],
+      "year": 2026,
+      "arxiv_id": "2608.25992v2",
+      "summary": "Multi-agent large language model (LLM) workflows have emerged as a powerful paradigm for solving complex, open-ended tasks through collaborative reasoning among specialized LLM agents, but they incur substantial operating costs due to repeated LLM invocations and long-horizon context accumulation. Existing cascade routing methods make one-shot, query-level decisions and cannot adapt to the dynamic, state-dependent nature of multi-step workflows, in which the right LLM at each step depends on evo",
+      "url": "http://arxiv.org/abs/2608.25992v2"
+    },
+    {
+      "title": "Learning Reward Machines in Cooperative Multi-Agent Tasks",
+      "authors": [
+        "Leo Ardon",
+        "Daniel Furelos-Blanco",
+        "Alessandra Russo"
+      ],
+      "year": 2023,
+      "arxiv_id": "2303.14061v4",
+      "summary": "This paper presents a novel approach to Multi-Agent Reinforcement Learning (MARL) that combines cooperative task decomposition with the learning of reward machines (RMs) encoding the structure of the sub-tasks. The proposed method helps deal with the non-Markovian nature of the rewards in partially observable environments and improves the interpretability of the learnt policies required to complete the cooperative task. The RMs associated with each sub-task are learnt in a decentralised manner a",
+      "url": "http://arxiv.org/abs/2303.14061v4"
+    },
+    {
+      "title": "MORPH: Self-Organising Multi-Robot Task Allocation via Neuroplasticity-Inspired Adaptive Topology",
+      "authors": [
+        "Xuezhi Niu",
+        "Didem G\u00fcrd\u00fcr Broo"
+      ],
+      "year": 2026,
+      "arxiv_id": "2609.32745v1",
+      "summary": "Multi-robot task allocation (MRTA) in dynamic environments faces a fundamental tension: effective coordination requires learned structure, but that structure must adapt when conditions change. Existing methods resolve this by assuming prior task knowledge, a utility function, a cost matrix, or a trained policy making them brittle when deployed without such knowledge or when task distributions shift. We present MORPH(Multi-agent Online Rewiring through Plasticity-guided Hierarchy), a training-fre",
+      "url": "http://arxiv.org/abs/2609.32745v1"
+    },
+    {
+      "title": "MedAide: Information Fusion and Anatomy of Medical Intents via LLM-based Agent Collaboration",
+      "authors": [
+        "Dingkang Yang",
+        "Jinjie Wei",
+        "Mingcheng Li",
+        "Jiyao Liu",
+        "Lihao Liu",
+        "Ming Hu"
+      ],
+      "year": 2024,
+      "arxiv_id": "2410.12532v3",
+      "summary": "In healthcare intelligence, the ability to fuse heterogeneous, multi-intent information from diverse clinical sources is fundamental to building reliable decision-making systems. Large Language Model (LLM)-driven information interaction systems currently showing potential promise in the healthcare domain. Nevertheless, they often suffer from information redundancy and coupling when dealing with complex medical intents, leading to severe hallucinations and performance bottlenecks. To this end, we",
+      "url": "http://arxiv.org/abs/2410.12532v3"
+    },
+    {
+      "title": "From Model-Based Screening to Data-Driven Surrogates: A Multi-Stage Workflow for Exploring Stochastic Agent-Based Models",
+      "authors": [
+        "Paul Saves",
+        "Matthieu Mastio",
+        "Nicolas Verstaevel",
+        "Benoit Gaudou"
+      ],
+      "year": 2026,
+      "arxiv_id": "2604.03350v1",
+      "summary": "Systematic exploration of Agent-Based Models (ABMs) is challenged by the curse of dimensionality and their inherent stochasticity. We present a multi-stage pipeline integrating the systematic design of experiments with machine learning surrogates. Using a predator-prey case study, our methodology proceeds in two steps. First, an automated model-based screening identifies dominant variables, assesses outcome variability, and segments the parameter space. Second, we train Machine Learning models t",
+      "url": "http://arxiv.org/abs/2604.03350v1"
+    }
+  ],
+  "context-aware agent selection large language model": [
+    {
+      "title": "Learning From Failure: Integrating Negative Examples when Fine-tuning Large Language Models as Agents",
+      "authors": [
+        "Renxi Wang",
+        "Haonan Li",
+        "Xudong Han",
+        "Yixuan Zhang",
+        "Timothy Baldwin"
+      ],
+      "year": 2024,
+      "arxiv_id": "2402.11651v2",
+      "summary": "Large language models (LLMs) have achieved success in acting as agents, which interact with environments through tools such as search engines. However, LLMs are optimized for language generation instead of tool use during training or alignment, limiting their effectiveness as agents. To resolve this problem, previous work has first collected interaction trajectories between LLMs and environments, using only trajectories that successfully finished the task to fine-tune smaller models, making fine",
+      "url": "http://arxiv.org/abs/2402.11651v2"
+    },
+    {
+      "title": "Hierarchical Multi-agent Large Language Model Reasoning for Autonomous Functional Materials Discovery",
+      "authors": [
+        "Samuel Rothfarb",
+        "Megan C. Davis",
+        "Ivana Matanovic",
+        "Baikun Li",
+        "Edward F. Holby",
+        "Wilton J. M. Kort-Kamp"
+      ],
+      "year": 2025,
+      "arxiv_id": "2512.13930v1",
+      "summary": "Artificial intelligence is reshaping scientific exploration, but most methods automate procedural tasks without engaging in scientific reasoning, limiting autonomy in discovery. We introduce Materials Agents for Simulation and Theory in Electronic-structure Reasoning (MASTER), an active learning framework where large language models autonomously design, execute, and interpret atomistic simulations. In MASTER, a multimodal system translates natural language into density functional theory workflow",
+      "url": "http://arxiv.org/abs/2512.13930v1"
+    },
+    {
+      "title": "Demystifying Instruction Mixing for Fine-tuning Large Language Models",
+      "authors": [
+        "Renxi Wang",
+        "Haonan Li",
+        "Minghao Wu",
+        "Yuxia Wang",
+        "Xudong Han",
+        "Chiyu Zhang"
+      ],
+      "year": 2023,
+      "arxiv_id": "2312.10793v3",
+      "summary": "Instruction tuning significantly enhances the performance of large language models (LLMs) across various tasks. However, the procedure to optimizing the mixing of instruction datasets for LLM fine-tuning is still poorly understood. This study categorizes instructions into three primary types: NLP downstream tasks, coding, and general chat. We explore the effects of instruction tuning on different combinations of datasets on LLM performance, and find that certain instruction types are more advant",
+      "url": "http://arxiv.org/abs/2312.10793v3"
+    },
+    {
+      "title": "WizardLM: Empowering large pre-trained language models to follow complex instructions",
+      "authors": [
+        "Can Xu",
+        "Qingfeng Sun",
+        "Kai Zheng",
+        "Xiubo Geng",
+        "Pu Zhao",
+        "Jiazhan Feng"
+      ],
+      "year": 2023,
+      "arxiv_id": "2304.12244v3",
+      "summary": "Training large language models (LLMs) with open-domain instruction following data brings colossal success. However, manually creating such instruction data is very time-consuming and labor-intensive. Moreover, humans may struggle to produce high-complexity instructions. In this paper, we show an avenue for creating large amounts of instruction data with varying levels of complexity using LLM instead of humans. Starting with an initial set of instructions, we use our proposed Evol-Instruct to rew",
+      "url": "http://arxiv.org/abs/2304.12244v3"
+    },
+    {
+      "title": "Large Language Model Evaluation Via Multi AI Agents: Preliminary results",
+      "authors": [
+        "Zeeshan Rasheed",
+        "Muhammad Waseem",
+        "Kari Syst\u00e4",
+        "Pekka Abrahamsson"
+      ],
+      "year": 2024,
+      "arxiv_id": "2404.01023v1",
+      "summary": "As Large Language Models (LLMs) have become integral to both research and daily operations, rigorous evaluation is crucial. This assessment is important not only for individual tasks but also for understanding their societal impact and potential risks. Despite extensive efforts to examine LLMs from various perspectives, there is a noticeable lack of multi-agent AI models specifically designed to evaluate the performance of different LLMs. To address this gap, we introduce a novel multi-agent AI ",
+      "url": "http://arxiv.org/abs/2404.01023v1"
+    },
+    {
+      "title": "DIAMOND: An LLM-Driven Agent for Context-Aware Baseball Highlight Summarization",
+      "authors": [
+        "Jeonghun Kang",
+        "Soonmok Kwon",
+        "Joonseok Lee",
+        "Byung-Hak Kim"
+      ],
+      "year": 2025,
+      "arxiv_id": "2506.02351v1",
+      "summary": "Traditional approaches -- such as Win Probability Added (WPA)-based ranking or computer vision-driven event detection -- can identify scoring plays but often miss strategic depth, momentum shifts, and storyline progression. Manual curation remains the gold standard but is resource-intensive and not scalable. We introduce DIAMOND, an LLM-driven agent for context-aware baseball highlight summarization that integrates structured sports analytics with natural language reasoning. DIAMOND leverages sa",
+      "url": "http://arxiv.org/abs/2506.02351v1"
+    },
+    {
+      "title": "AutoGuide: Automated Generation and Selection of Context-Aware Guidelines for Large Language Model Agents",
+      "authors": [
+        "Yao Fu",
+        "Dong-Ki Kim",
+        "Jaekyeom Kim",
+        "Sungryull Sohn",
+        "Lajanugen Logeswaran",
+        "Kyunghoon Bae"
+      ],
+      "year": 2024,
+      "arxiv_id": "2403.08978v2",
+      "summary": "Recent advances in large language models (LLMs) have empowered AI agents capable of performing various sequential decision-making tasks. However, effectively guiding LLMs to perform well in unfamiliar domains like web navigation, where they lack sufficient knowledge, has proven to be difficult with the demonstration-based in-context learning paradigm. In this paper, we introduce a novel framework, called AutoGuide, which addresses this limitation by automatically generating context-aware guideli",
+      "url": "http://arxiv.org/abs/2403.08978v2"
+    },
+    {
+      "title": "Substrate-Aware AI Agents: Execution Context as a First-Class Input",
+      "authors": [
+        "Manu Agrawal"
+      ],
+      "year": 2026,
+      "arxiv_id": "2609.05232v1",
+      "summary": "Autonomous AI agents increasingly select actions in environments whose memory, execution-time, runtime, compute, and operational constraints determine what counts as a suitable plan. We call the absence of this execution context from an agent's planning state substrate blindness. We test this general proposition through numerical code generation, where selected implementation choices and operational consequences are directly observable. Three frontier model configurations--Anthropic Claude Opus ",
+      "url": "http://arxiv.org/abs/2609.05232v1"
+    },
+    {
+      "title": "A Holistic Assessment of the Carbon Footprint of Noor, a Very Large Arabic Language Model",
+      "authors": [
+        "Imad Lakim",
+        "Ebtesam Almazrouei",
+        "Ibrahim Abu Alhaol",
+        "Merouane Debbah",
+        "Julien Launay"
+      ],
+      "year": 2026,
+      "arxiv_id": "2610.00223v1",
+      "summary": "As ever larger language models grow more ubiquitous, it is crucial to consider their environmental impact. Characterised by extreme size and resource use, recent generations of models have been criticised for their voracious appetite for compute, and thus significant carbon footprint. Although reporting of carbon impact has grown more common in machine learning papers, this reporting is usually limited to compute resources used strictly for training. In this work, we propose a holistic assessmen",
+      "url": "http://arxiv.org/abs/2610.00223v1"
+    },
+    {
+      "title": "PB-LLM: Partially Binarized Large Language Models",
+      "authors": [
+        "Yuzhang Shang",
+        "Zhihang Yuan",
+        "Qiang Wu",
+        "Zhen Dong"
+      ],
+      "year": 2023,
+      "arxiv_id": "2310.00034v2",
+      "summary": "This paper explores network binarization, a radical form of quantization, compressing model weights to a single bit, specifically for Large Language Models (LLMs) compression. Due to previous binarization methods collapsing LLMs, we propose a novel approach, Partially-Binarized LLM (PB-LLM), which can achieve extreme low-bit quantization while maintaining the linguistic reasoning capacity of quantized LLMs. Specifically, our exploration first uncovers the ineffectiveness of naive applications of",
+      "url": "http://arxiv.org/abs/2310.00034v2"
+    },
+    {
+      "title": "An Ontology-Based Reasoning Framework for Context-Aware Applications",
+      "authors": [
+        "Christoph Anderson",
+        "Isabel Suarez",
+        "Yaqian Xu",
+        "Klaus David"
+      ],
+      "year": 2018,
+      "arxiv_id": "1805.09012v1",
+      "summary": "Context-aware applications process context information to support users in their daily tasks and routines. These applications can adapt their functionalities by aggregating context information through machine-learning and data processing algorithms, supporting users with recommendations or services based on their current needs. In the last years, smartphones have been used in the field of context-awareness due to their embedded sensors and various communication interfaces such as Bluetooth, WiFi",
+      "url": "http://arxiv.org/abs/1805.09012v1"
+    },
+    {
+      "title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+      "authors": [
+        "Kaiyue Yang",
+        "Yuyan Bu",
+        "Jingwei Yi",
+        "Yuchi Wang",
+        "Biyu Zhou",
+        "Juntao Dai"
+      ],
+      "year": 2026,
+      "arxiv_id": "2606.20023v2",
+      "summary": "As LLM agents increasingly select tools autonomously, their choices among tools with different privileges become safety-relevant. However, prior tool-selection studies focus on safety-agnostic metadata preferences, leaving privilege-sensitive choices underexplored. To address this gap, we study over-privileged tool selection, in which an agent selects or escalates to a higher-privilege tool despite a sufficient lower-privilege alternative. We introduce ToolPrivBench to evaluate whether agents ch",
+      "url": "http://arxiv.org/abs/2606.20023v2"
+    }
+  ],
+  "adaptive task distribution multi-agent LLM": [
+    {
+      "title": "A Survey of Multi-Agent Deep Reinforcement Learning with Communication",
+      "authors": [
+        "Changxi Zhu",
+        "Mehdi Dastani",
+        "Shihan Wang"
+      ],
+      "year": 2022,
+      "arxiv_id": "2203.08975v2",
+      "summary": "Communication is an effective mechanism for coordinating the behaviors of multiple agents, broadening their views of the environment, and to support their collaborations. In the field of multi-agent deep reinforcement learning (MADRL), agents can improve the overall learning performance and achieve their objectives by communication. Agents can communicate various types of messages, either to all agents or to specific agent groups, or conditioned on specific constraints. With the growing body of ",
+      "url": "http://arxiv.org/abs/2203.08975v2"
+    },
+    {
+      "title": "A Methodology to Engineer and Validate Dynamic Multi-level Multi-agent Based Simulations",
+      "authors": [
+        "Jean-Baptiste Soyez",
+        "Gildas Morvan",
+        "Daniel Dupont",
+        "Rochdi Merzouki"
+      ],
+      "year": 2013,
+      "arxiv_id": "1311.5108v1",
+      "summary": "This article proposes a methodology to model and simulate complex systems, based on IRM4MLS, a generic agent-based meta-model able to deal with multi-level systems. This methodology permits the engineering of dynamic multi-level agent-based models, to represent complex systems over several scales and domains of interest. Its goal is to simulate a phenomenon using dynamically the lightest representation to save computer resources without loss of information. This methodology is based on two mecha",
+      "url": "http://arxiv.org/abs/1311.5108v1"
+    },
+    {
+      "title": "MORPH: Self-Organising Multi-Robot Task Allocation via Neuroplasticity-Inspired Adaptive Topology",
+      "authors": [
+        "Xuezhi Niu",
+        "Didem G\u00fcrd\u00fcr Broo"
+      ],
+      "year": 2026,
+      "arxiv_id": "2609.32745v1",
+      "summary": "Multi-robot task allocation (MRTA) in dynamic environments faces a fundamental tension: effective coordination requires learned structure, but that structure must adapt when conditions change. Existing methods resolve this by assuming prior task knowledge, a utility function, a cost matrix, or a trained policy making them brittle when deployed without such knowledge or when task distributions shift. We present MORPH(Multi-agent Online Rewiring through Plasticity-guided Hierarchy), a training-fre",
+      "url": "http://arxiv.org/abs/2609.32745v1"
+    },
+    {
+      "title": "Augmenting the action space with conventions to improve multi-agent cooperation in Hanabi",
+      "authors": [
+        "F. Bredell",
+        "H. A. Engelbrecht",
+        "J. C. Schoeman"
+      ],
+      "year": 2024,
+      "arxiv_id": "2412.06333v3",
+      "summary": "The card game Hanabi is considered a strong medium for the testing and development of multi-agent reinforcement learning (MARL) algorithms, due to its cooperative nature, partial observability, limited communication and remarkable complexity. Previous research efforts have explored the capabilities of MARL algorithms within Hanabi, focusing largely on advanced architecture design and algorithmic manipulations to achieve state-of-the-art performance for various number of cooperators. However, thi",
+      "url": "http://arxiv.org/abs/2412.06333v3"
+    },
+    {
+      "title": "Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claude Code",
+      "authors": [
+        "Muhammad Haseeb"
+      ],
+      "year": 2025,
+      "arxiv_id": "2508.08322v1",
+      "summary": "Large Language Models (LLMs) have shown promise in automating code generation and software engineering tasks, yet they often struggle with complex, multi-file projects due to context limitations and knowledge gaps. We propose a novel context engineering workflow that combines multiple AI components: an Intent Translator (GPT-5) for clarifying user requirements, an Elicit-powered semantic literature retrieval for injecting domain knowledge, NotebookLM-based document synthesis for contextual under",
+      "url": "http://arxiv.org/abs/2508.08322v1"
+    },
+    {
+      "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+      "authors": [
+        "Weizhou Shen",
+        "Chenliang Li",
+        "Hongzhan Chen",
+        "Ming Yan",
+        "Xiaojun Quan",
+        "Hehong Chen"
+      ],
+      "year": 2024,
+      "arxiv_id": "2401.07324v3",
+      "summary": "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion. The challenge of tool use demands that LLMs not only understand user queries and generate answers accurately but also excel in task planning, tool invocation, and result summarization. While traditional works focus on training a single LLM with all these capabilities, performance ",
+      "url": "http://arxiv.org/abs/2401.07324v3"
+    },
+    {
+      "title": "AOAD-MAT: Transformer-based multi-agent deep reinforcement learning model considering agents' order of action decisions",
+      "authors": [
+        "Shota Takayama",
+        "Katsuhide Fujita"
+      ],
+      "year": 2025,
+      "arxiv_id": "2510.13343v1",
+      "summary": "Multi-agent reinforcement learning focuses on training the behaviors of multiple learning agents that coexist in a shared environment. Recently, MARL models, such as the Multi-Agent Transformer (MAT) and ACtion dEpendent deep Q-learning (ACE), have significantly improved performance by leveraging sequential decision-making processes. Although these models can enhance performance, they do not explicitly consider the importance of the order in which agents make decisions. In this paper, we propose",
+      "url": "http://arxiv.org/abs/2510.13343v1"
+    },
+    {
+      "title": "MedAide: Information Fusion and Anatomy of Medical Intents via LLM-based Agent Collaboration",
+      "authors": [
+        "Dingkang Yang",
+        "Jinjie Wei",
+        "Mingcheng Li",
+        "Jiyao Liu",
+        "Lihao Liu",
+        "Ming Hu"
+      ],
+      "year": 2024,
+      "arxiv_id": "2410.12532v3",
+      "summary": "In healthcare intelligence, the ability to fuse heterogeneous, multi-intent information from diverse clinical sources is fundamental to building reliable decision-making systems. Large Language Model (LLM)-driven information interaction systems currently showing potential promise in the healthcare domain. Nevertheless, they often suffer from information redundancy and coupling when dealing with complex medical intents, leading to severe hallucinations and performance bottlenecks. To this end, we",
+      "url": "http://arxiv.org/abs/2410.12532v3"
+    },
+    {
+      "title": "Learning Reward Machines in Cooperative Multi-Agent Tasks",
+      "authors": [
+        "Leo Ardon",
+        "Daniel Furelos-Blanco",
+        "Alessandra Russo"
+      ],
+      "year": 2023,
+      "arxiv_id": "2303.14061v4",
+      "summary": "This paper presents a novel approach to Multi-Agent Reinforcement Learning (MARL) that combines cooperative task decomposition with the learning of reward machines (RMs) encoding the structure of the sub-tasks. The proposed method helps deal with the non-Markovian nature of the rewards in partially observable environments and improves the interpretability of the learnt policies required to complete the cooperative task. The RMs associated with each sub-task are learnt in a decentralised manner a",
+      "url": "http://arxiv.org/abs/2303.14061v4"
+    },
+    {
+      "title": "ProgRouter: Online Progress-Guided Orchestration for Multi-Agent LLM Workflows under Quality-Cost Tradeoffs",
+      "authors": [
+        "Songyuan Li",
+        "Ahmed M. Abdelmoniem",
+        "Shiqiang Wang"
+      ],
+      "year": 2026,
+      "arxiv_id": "2608.25992v2",
+      "summary": "Multi-agent large language model (LLM) workflows have emerged as a powerful paradigm for solving complex, open-ended tasks through collaborative reasoning among specialized LLM agents, but they incur substantial operating costs due to repeated LLM invocations and long-horizon context accumulation. Existing cascade routing methods make one-shot, query-level decisions and cannot adapt to the dynamic, state-dependent nature of multi-step workflows, in which the right LLM at each step depends on evo",
+      "url": "http://arxiv.org/abs/2608.25992v2"
+    },
+    {
+      "title": "From Model-Based Screening to Data-Driven Surrogates: A Multi-Stage Workflow for Exploring Stochastic Agent-Based Models",
+      "authors": [
+        "Paul Saves",
+        "Matthieu Mastio",
+        "Nicolas Verstaevel",
+        "Benoit Gaudou"
+      ],
+      "year": 2026,
+      "arxiv_id": "2604.03350v1",
+      "summary": "Systematic exploration of Agent-Based Models (ABMs) is challenged by the curse of dimensionality and their inherent stochasticity. We present a multi-stage pipeline integrating the systematic design of experiments with machine learning surrogates. Using a predator-prey case study, our methodology proceeds in two steps. First, an automated model-based screening identifies dominant variables, assesses outcome variability, and segments the parameter space. Second, we train Machine Learning models t",
+      "url": "http://arxiv.org/abs/2604.03350v1"
+    },
+    {
+      "title": "Don't Just Demo, Teach Me the Principles: A Principle-Based Multi-Agent Prompting Strategy for Text Classification",
+      "authors": [
+        "Peipei Wei",
+        "Dimitris Dimitriadis",
+        "Yan Xu",
+        "Mingwei Shen"
+      ],
+      "year": 2025,
+      "arxiv_id": "2502.07165v1",
+      "summary": "We present PRINCIPLE-BASED PROMPTING, a simple but effective multi-agent prompting strategy for text classification. It first asks multiple LLM agents to independently generate candidate principles based on analysis of demonstration samples with or without labels, consolidates them into final principles via a finalizer agent, and then sends them to a classifier agent to perform downstream classification tasks. Extensive experiments on binary and multi-class classification datasets with different",
+      "url": "http://arxiv.org/abs/2502.07165v1"
+    }
+  ],
+  "LLM agent orchestration planner executor": [
+    {
+      "title": "Qwen-Planner-Agent: A Closed-Loop AI-for-AI Framework for Real-World Mobile Planner Agents",
+      "authors": [
+        "Tingyu Qu",
+        "Weigao Sun",
+        "Yuecheng Liu",
+        "Yucheng Zhao",
+        "Yi Zhu",
+        "Yifeng Ding"
+      ],
+      "year": 2026,
+      "arxiv_id": "2609.29892v1",
+      "summary": "The rapid progression of large language models is extending AI from passive content generation into the active workflows of engineering and scientific discovery. This shift raises a compelling question: can AI be both the object of development and an active participant in building next-generation AI systems? We explore this question by building Qwen-Planner-Agent within a closed-loop AI-for-AI framework for scalable development and iterative improvement. Mobile planning offers a demanding test o",
+      "url": "http://arxiv.org/abs/2609.29892v1"
+    },
+    {
+      "title": "PEAR: Planner-Executor Agent Robustness Benchmark",
+      "authors": [
+        "Shen Dong",
+        "Mingxuan Zhang",
+        "Pengfei He",
+        "Li Ma",
+        "Bhavani Thuraisingham",
+        "Hui Liu"
+      ],
+      "year": 2025,
+      "arxiv_id": "2510.07505v4",
+      "summary": "Large Language Model (LLM)-based Multi-Agent Systems (MAS) have emerged as a powerful paradigm for tackling complex, multi-step tasks across diverse domains. However, despite their impressive capabilities, MAS remain susceptible to adversarial manipulation. Existing studies typically examine isolated attack surfaces or specific scenarios, leaving a lack of holistic understanding of MAS vulnerabilities. To bridge this gap, we introduce PEAR, a benchmark for systematically evaluating both the util",
+      "url": "http://arxiv.org/abs/2510.07505v4"
+    },
+    {
+      "title": "Markets, Not Planners: Decentralized Orchestration of LLM Agents with Private Information",
+      "authors": [
+        "Xiao Liu",
+        "Haoyang Li",
+        "Songwei Li",
+        "Hongbo Fang",
+        "Fengli Xu",
+        "Feng Shi"
+      ],
+      "year": 2026,
+      "arxiv_id": "2608.23867v1",
+      "summary": "As LLM agents proliferate, built by different parties and with different capabilities and costs, orchestrating them is more like assembling labor across the economy than a computer calling a subroutine. Existing orchestration is typically centralized, with a single planner assigning every task, but this creates a bottleneck as agent pools grow, requires private information (e.g., agents' execution costs), and can easily be manipulated, such that a single inserted preference nearly doubles a favo",
+      "url": "http://arxiv.org/abs/2608.23867v1"
+    },
+    {
+      "title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+      "authors": [
+        "Jizhou Chen",
+        "Samuel Lee Cong"
+      ],
+      "year": 2025,
+      "arxiv_id": "2502.09809v1",
+      "summary": "The integration of tool use into large language models (LLMs) enables agentic systems with real-world impact. In the meantime, unlike standalone LLMs, compromised agents can execute malicious workflows with more consequential impact, signified by their tool-use capability. We propose AgentGuard, a framework to autonomously discover and validate unsafe tool-use workflows, followed by generating safety constraints to confine the behaviors of agents, achieving the baseline of safety guarantee at de",
+      "url": "http://arxiv.org/abs/2502.09809v1"
+    },
+    {
+      "title": "Focus Agent: LLM-Powered Virtual Focus Group",
+      "authors": [
+        "Taiyu Zhang",
+        "Xuesong Zhang",
+        "Robbe Cools",
+        "Adalberto L. Simeone"
+      ],
+      "year": 2024,
+      "arxiv_id": "2409.01907v1",
+      "summary": "In the domain of Human-Computer Interaction, focus groups represent a widely utilised yet resource-intensive methodology, often demanding the expertise of skilled moderators and meticulous preparatory efforts. This study introduces the ``Focus Agent,'' a Large Language Model (LLM) powered framework that simulates both the focus group (for data collection) and acts as a moderator in a focus group setting with human participants. To assess the data quality derived from the Focus Agent, we ran five",
+      "url": "http://arxiv.org/abs/2409.01907v1"
+    },
+    {
+      "title": "ProgRouter: Online Progress-Guided Orchestration for Multi-Agent LLM Workflows under Quality-Cost Tradeoffs",
+      "authors": [
+        "Songyuan Li",
+        "Ahmed M. Abdelmoniem",
+        "Shiqiang Wang"
+      ],
+      "year": 2026,
+      "arxiv_id": "2608.25992v2",
+      "summary": "Multi-agent large language model (LLM) workflows have emerged as a powerful paradigm for solving complex, open-ended tasks through collaborative reasoning among specialized LLM agents, but they incur substantial operating costs due to repeated LLM invocations and long-horizon context accumulation. Existing cascade routing methods make one-shot, query-level decisions and cannot adapt to the dynamic, state-dependent nature of multi-step workflows, in which the right LLM at each step depends on evo",
+      "url": "http://arxiv.org/abs/2608.25992v2"
+    },
+    {
+      "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+      "authors": [
+        "Weizhou Shen",
+        "Chenliang Li",
+        "Hongzhan Chen",
+        "Ming Yan",
+        "Xiaojun Quan",
+        "Hehong Chen"
+      ],
+      "year": 2024,
+      "arxiv_id": "2401.07324v3",
+      "summary": "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion. The challenge of tool use demands that LLMs not only understand user queries and generate answers accurately but also excel in task planning, tool invocation, and result summarization. While traditional works focus on training a single LLM with all these capabilities, performance ",
+      "url": "http://arxiv.org/abs/2401.07324v3"
+    },
+    {
+      "title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+      "authors": [
+        "Guopeng Li",
+        "Ruiqi Wu",
+        "Haisheng Tan"
+      ],
+      "year": 2025,
+      "arxiv_id": "2512.21309v2",
+      "summary": "Integrating large language models (LLMs) into personal assistants, like Xiao Ai and Blue Heart V, effectively enhances their ability to interact with humans, solve complex tasks, and manage IoT devices. Such assistants are also termed LLM-driven agents. Upon receiving user requests, the LLM-driven agent generates plans using an LLM, executes these plans through various tools, and then returns the response to the user. During this process, the latency for generating a plan with an LLM can reach t",
+      "url": "http://arxiv.org/abs/2512.21309v2"
+    },
+    {
+      "title": "D-CIPHER: Dynamic Collaborative Intelligent Multi-Agent System with Planner and Heterogeneous Executors for Offensive Security",
+      "authors": [
+        "Meet Udeshi",
+        "Minghao Shao",
+        "Haoran Xi",
+        "Nanda Rani",
+        "Kimberly Milner",
+        "Venkata Sai Charan Putrevu"
+      ],
+      "year": 2025,
+      "arxiv_id": "2502.10931v2",
+      "summary": "Large Language Models (LLMs) have been used in cybersecurity such as autonomous security analysis or penetration testing. Capture the Flag (CTF) challenges serve as benchmarks to assess automated task-planning abilities of LLM agents for cybersecurity. Early attempts to apply LLMs for solving CTF challenges used single-agent systems, where feedback was restricted to a single reasoning-action loop. This approach was inadequate for complex CTF tasks. Inspired by real-world CTF competitions, where ",
+      "url": "http://arxiv.org/abs/2502.10931v2"
+    },
+    {
+      "title": "YouZhi: Towards High-Concurrency Financial LLMs via Adaptive GQA-to-MLA Transition",
+      "authors": [
+        " PSBC LLM Team",
+        " Huawei LLM Team",
+        "Ruihan Long",
+        "Junjie Wu",
+        "Tianan Zhang",
+        "Duo Zhang"
+      ],
+      "year": 2026,
+      "arxiv_id": "2606.05868v1",
+      "summary": "Large language models (LLMs) drive significant financial innovations, yet their high-concurrency deployment is severely bottlenecked by KV cache memory overhead, which inflates infrastructure costs and throttles scalability. To address this, we propose YouZhi-LLM, a highly efficient financial LLM empowered by a comprehensive structural transition and training pipeline natively built on the Huawei Ascend ecosystem. At its algorithmic core, YouZhi-LLM features a layer-adaptive GQA-to-MLA transitio",
+      "url": "http://arxiv.org/abs/2606.05868v1"
+    },
+    {
+      "title": "KG-Agent: An Efficient Autonomous Agent Framework for Complex Reasoning over Knowledge Graph",
+      "authors": [
+        "Jinhao Jiang",
+        "Kun Zhou",
+        "Wayne Xin Zhao",
+        "Yang Song",
+        "Chen Zhu",
+        "Hengshu Zhu"
+      ],
+      "year": 2024,
+      "arxiv_id": "2402.11163v1",
+      "summary": "In this paper, we aim to improve the reasoning ability of large language models (LLMs) over knowledge graphs (KGs) to answer complex questions. Inspired by existing methods that design the interaction strategy between LLMs and KG, we propose an autonomous LLM-based agent framework, called KG-Agent, which enables a small LLM to actively make decisions until finishing the reasoning process over KGs. In KG-Agent, we integrate the LLM, multifunctional toolbox, KG-based executor, and knowledge memory",
+      "url": "http://arxiv.org/abs/2402.11163v1"
+    },
+    {
+      "title": "Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claude Code",
+      "authors": [
+        "Muhammad Haseeb"
+      ],
+      "year": 2025,
+      "arxiv_id": "2508.08322v1",
+      "summary": "Large Language Models (LLMs) have shown promise in automating code generation and software engineering tasks, yet they often struggle with complex, multi-file projects due to context limitations and knowledge gaps. We propose a novel context engineering workflow that combines multiple AI components: an Intent Translator (GPT-5) for clarifying user requirements, an Elicit-powered semantic literature retrieval for injecting domain knowledge, NotebookLM-based document synthesis for contextual under",
+      "url": "http://arxiv.org/abs/2508.08322v1"
+    }
+  ],
+  "RouteLLM LLM routing": [
+    {
+      "title": "YouZhi: Towards High-Concurrency Financial LLMs via Adaptive GQA-to-MLA Transition",
+      "authors": [
+        " PSBC LLM Team",
+        " Huawei LLM Team",
+        "Ruihan Long",
+        "Junjie Wu",
+        "Tianan Zhang",
+        "Duo Zhang"
+      ],
+      "year": 2026,
+      "arxiv_id": "2606.05868v1",
+      "summary": "Large language models (LLMs) drive significant financial innovations, yet their high-concurrency deployment is severely bottlenecked by KV cache memory overhead, which inflates infrastructure costs and throttles scalability. To address this, we propose YouZhi-LLM, a highly efficient financial LLM empowered by a comprehensive structural transition and training pipeline natively built on the Huawei Ascend ecosystem. At its algorithmic core, YouZhi-LLM features a layer-adaptive GQA-to-MLA transitio",
+      "url": "http://arxiv.org/abs/2606.05868v1"
+    },
+    {
+      "title": "Capability Instruction Tuning: A New Paradigm for Dynamic LLM Routing",
+      "authors": [
+        "Yi-Kai Zhang",
+        "De-Chuan Zhan",
+        "Han-Jia Ye"
+      ],
+      "year": 2025,
+      "arxiv_id": "2502.17282v1",
+      "summary": "Large Language Models (LLMs) have demonstrated human-like instruction-following abilities, particularly those exceeding 100 billion parameters. The combined capability of some smaller, resource-friendly LLMs can address most of the instructions that larger LLMs excel at. In this work, we explore how to route the best-performing LLM for each instruction to achieve better overall performance. We develop a new paradigm, constructing capability instructions with model capability representation, user",
+      "url": "http://arxiv.org/abs/2502.17282v1"
+    },
+    {
+      "title": "Node Disjoint Multipath Routing Considering Link and Node Stability protocol: A characteristic Evaluation",
+      "authors": [
+        "Shuchita Upadhayaya",
+        "Charu Gandhi"
+      ],
+      "year": 2010,
+      "arxiv_id": "1002.1162v1",
+      "summary": "  Mobile Ad hoc Networks are highly dynamic networks. Quality of Service (QoS) routing in such networks is usually limited by the network breakage due to either node mobility or energy depletion of the mobile nodes. Also, to fulfill certain quality parameters, presence of multiple node-disjoint paths becomes essential. Such paths aid in the optimal traffic distribution and reliability in case of path breakages. Thus, to cater various challenges in QoS routing in Mobile Add hoc Networks, a Node D",
+      "url": "http://arxiv.org/abs/1002.1162v1"
+    },
+    {
+      "title": "The Four Principles of Geographic Routing",
+      "authors": [
+        "Aubin Jarry"
+      ],
+      "year": 2014,
+      "arxiv_id": "1403.3007v3",
+      "summary": "Geographic routing consists in using the position information of nodes to assist in the routing process, and has been a widely studied subject in sensor networks. One of the outstanding challenges facing geographic routing has been its applicability. Authors either make some broad assumptions on an idealized version of wireless networks which are often unverifiable, or they use costly methods to planarize the communication graph.   The overarching questions that drive us are the following. When,",
+      "url": "http://arxiv.org/abs/1403.3007v3"
+    },
+    {
+      "title": "Fresh at Decision, Stale at Action: Routing New Information to LLM Decisions Already Made",
+      "authors": [
+        "Ayoub Merimi",
+        "Souhail Bakkali",
+        "Abdeljalil Sakat"
+      ],
+      "year": 2026,
+      "arxiv_id": "2610.18126v1",
+      "summary": "Freshness shapes an LLM decision at the moment it is made; the action it commits to is latent, carried out later, in a changing world. We therefore introduce a timestamp theory of decision validity and a decision ledger that realises it. Six timestamps define a decision; a freshness ceiling bounds what up-to-date evidence guarantees at action time, placing the remaining risk in information published afterwards. Accuracy then factorises into two capabilities: routing, which delivers that informat",
+      "url": "http://arxiv.org/abs/2610.18126v1"
+    },
+    {
+      "title": "Realistic Approach towards Quantitative Analysis and Simulation of EEHC-Based Routing for Wireless Sensor Networks",
+      "authors": [
+        "Manju Sharma",
+        "Lalit Awasthi"
+      ],
+      "year": 2010,
+      "arxiv_id": "1002.1151v1",
+      "summary": "  This paper presents the realistic approach towards the quantitative analysis and simulation of Energy Efficient Hierarchical Cluster (EEHC)-based routing for wireless sensor networks. Here the efforts have been done to combine analytical hardware model with the modified EEHC-based routing model. The dependence of various performance metrics like: optimum number of clusters, Energy Consumption, and Energy consumed per round etc. based on analytical hardware sensor model and EEHC model has been ",
+      "url": "http://arxiv.org/abs/1002.1151v1"
+    },
+    {
+      "title": "ReX-GG: a LLM Ensemble Pipeline for Relation-extraction and Graph Generation",
+      "authors": [
+        "Giacomo Magnifico",
+        "Eduard Barbu"
+      ],
+      "year": 2026,
+      "arxiv_id": "2610.41901v1",
+      "summary": "Current LLM ensemble frameworks focus on multi-step setups with additional modules for answer ranking, often opting for token and span analysis rather than structured outputs, leading to heavyweight architectures with potential fail states along the pipeline. Faster, lighter solutions are more vulnerable to hallucination propagation and can lack output control in more complex pipelines. This paper proposes a customisable, lightweight ensemble workflow of coordinated Large Language Models that le",
+      "url": "http://arxiv.org/abs/2610.41901v1"
+    },
+    {
+      "title": "Lost in Implicit Routing: How LLM Agents Fail to Load Relevant Skills at Scale",
+      "authors": [
+        "Jinlin Liu",
+        "Wei Chen",
+        "Xiaojin Zhang"
+      ],
+      "year": 2026,
+      "arxiv_id": "2610.18522v1",
+      "summary": "Reusable skills let LLM agents load task-specific instructions on demand, but they make execution depend on implicit routing over skill metadata. We test whether this design scales by holding SkillsBench tasks and their golden skills fixed while adding irrelevant skills. We find skill routing collapse: agents increasingly load fewer or no skills, even though the relevant skills remain available. With 1,000 irrelevant skills, loaded-skill recall falls from 73.6% to 27.4% and the zero-load rate ri",
+      "url": "http://arxiv.org/abs/2610.18522v1"
+    },
+    {
+      "title": "Mechanism-level routing failure in LLMs over Lean-verified algebraic structures",
+      "authors": [
+        "Manuel Israel C\u00e1zares",
+        "Wenlin Zhang",
+        "Haobo Ma"
+      ],
+      "year": 2026,
+      "arxiv_id": "2607.04534v1",
+      "summary": "We present an empirical study of structural routing failure in large language models (LLMs) over a formally verified algebraic corpus. The task requires selecting the correct proof-mechanism label from a fixed closed template set for compact mathematical objects drawn from the FiberRing formalization in Lean 4, where each item is anchored to a Lean-verified artifact and assigned a label from the corresponding certificate family.   Our central finding is a mechanism-level routing ceiling: under b",
+      "url": "http://arxiv.org/abs/2607.04534v1"
+    },
+    {
+      "title": "Bridging On-Device and Cloud LLMs for Collaborative Reasoning: A Unified Methodology for Local Routing and Post-Training",
+      "authors": [
+        "Wenzhi Fang",
+        "Dong-Jun Han",
+        "Liangqi Yuan",
+        "Evan Chen",
+        "Christopher Brinton"
+      ],
+      "year": 2025,
+      "arxiv_id": "2509.24050v4",
+      "summary": "Device-cloud collaboration holds promise for deploying large language models (LLMs), leveraging lightweight on-device models for efficiency while relying on powerful cloud models for superior reasoning. A central challenge in this setting is determining, for each incoming query, whether it should be processed locally or offloaded to the cloud. Existing approaches typically rely on external routers, which often struggle to determine difficulty from the prompt itself, especially for tasks involvin",
+      "url": "http://arxiv.org/abs/2509.24050v4"
+    },
+    {
+      "title": "Register Bias in Complexity-Based Large Language Model Routing",
+      "authors": [
+        "Simran Koul"
+      ],
+      "year": 2026,
+      "arxiv_id": "2609.17542v1",
+      "summary": "Large language model services increasingly route each query to one of several models of differing capability, using a cheap estimate of query complexity to send easy queries to small models and hard queries to large ones. I show that this routing step is not register neutral: text written in a non-standard English register, African American English or the English of second-language writers, is systematically assigned a lower-capacity tier than a meaning-equivalent standard-English version of the",
+      "url": "http://arxiv.org/abs/2609.17542v1"
+    },
+    {
+      "title": "Learning to Route Electric Trucks Under Operational Uncertainty",
+      "authors": [
+        "Stavros Orfanoudakis",
+        "Ziyan Li",
+        "Ruixiao Yang",
+        "Nikolay Aristov",
+        "Pedro P. Vergara",
+        "Chuchu Fan"
+      ],
+      "year": 2026,
+      "arxiv_id": "2604.26566v1",
+      "summary": "Electric truck operations require routing decisions that remain feasible under limited battery range, long charging times, travel and energy consumption, and competition for shared charging infrastructure. These features make electric truck routing a coupled logistics and energy problem, limiting the practicality of heuristics-based methods and rendering them computationally infeasible at scale. This paper proposes a learning-based framework for the stochastic electric truck routing under chargi",
+      "url": "http://arxiv.org/abs/2604.26566v1"
+    }
+  ],
+  "MetaGPT AutoGen multi-agent collaboration": [
+    {
+      "title": "Towards Effective GenAI Multi-Agent Collaboration: Design and Evaluation for Enterprise Applications",
+      "authors": [
+        "Raphael Shu",
+        "Nilaksh Das",
+        "Michelle Yuan",
+        "Monica Sunkara",
+        "Yi Zhang"
+      ],
+      "year": 2024,
+      "arxiv_id": "2412.05449v1",
+      "summary": "AI agents powered by large language models (LLMs) have shown strong capabilities in problem solving. Through combining many intelligent agents, multi-agent collaboration has emerged as a promising approach to tackle complex, multi-faceted problems that exceed the capabilities of single AI agents. However, designing the collaboration protocols and evaluating the effectiveness of these systems remains a significant challenge, especially for enterprise applications. This report addresses these chal",
+      "url": "http://arxiv.org/abs/2412.05449v1"
+    },
+    {
+      "title": "A Survey of Multi-Agent Deep Reinforcement Learning with Communication",
+      "authors": [
+        "Changxi Zhu",
+        "Mehdi Dastani",
+        "Shihan Wang"
+      ],
+      "year": 2022,
+      "arxiv_id": "2203.08975v2",
+      "summary": "Communication is an effective mechanism for coordinating the behaviors of multiple agents, broadening their views of the environment, and to support their collaborations. In the field of multi-agent deep reinforcement learning (MADRL), agents can improve the overall learning performance and achieve their objectives by communication. Agents can communicate various types of messages, either to all agents or to specific agent groups, or conditioned on specific constraints. With the growing body of ",
+      "url": "http://arxiv.org/abs/2203.08975v2"
+    },
+    {
+      "title": "A Methodology to Engineer and Validate Dynamic Multi-level Multi-agent Based Simulations",
+      "authors": [
+        "Jean-Baptiste Soyez",
+        "Gildas Morvan",
+        "Daniel Dupont",
+        "Rochdi Merzouki"
+      ],
+      "year": 2013,
+      "arxiv_id": "1311.5108v1",
+      "summary": "This article proposes a methodology to model and simulate complex systems, based on IRM4MLS, a generic agent-based meta-model able to deal with multi-level systems. This methodology permits the engineering of dynamic multi-level agent-based models, to represent complex systems over several scales and domains of interest. Its goal is to simulate a phenomenon using dynamically the lightest representation to save computer resources without loss of information. This methodology is based on two mecha",
+      "url": "http://arxiv.org/abs/1311.5108v1"
+    },
+    {
+      "title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+      "authors": [
+        "Sirui Hong",
+        "Mingchen Zhuge",
+        "Jiaqi Chen",
+        "Xiawu Zheng",
+        "Yuheng Cheng",
+        "Ceyao Zhang"
+      ],
+      "year": 2023,
+      "arxiv_id": "2308.00352v7",
+      "summary": "Remarkable progress has been made on automated problem solving through societies of agents based on large language models (LLMs). Existing LLM-based multi-agent systems can already solve simple dialogue tasks. Solutions to more complex tasks, however, are complicated through logic inconsistencies due to cascading hallucinations caused by naively chaining LLMs. Here we introduce MetaGPT, an innovative meta-programming framework incorporating efficient human workflows into LLM-based multi-agent co",
+      "url": "http://arxiv.org/abs/2308.00352v7"
+    },
+    {
+      "title": "MedAide: Information Fusion and Anatomy of Medical Intents via LLM-based Agent Collaboration",
+      "authors": [
+        "Dingkang Yang",
+        "Jinjie Wei",
+        "Mingcheng Li",
+        "Jiyao Liu",
+        "Lihao Liu",
+        "Ming Hu"
+      ],
+      "year": 2024,
+      "arxiv_id": "2410.12532v3",
+      "summary": "In healthcare intelligence, the ability to fuse heterogeneous, multi-intent information from diverse clinical sources is fundamental to building reliable decision-making systems. Large Language Model (LLM)-driven information interaction systems currently showing potential promise in the healthcare domain. Nevertheless, they often suffer from information redundancy and coupling when dealing with complex medical intents, leading to severe hallucinations and performance bottlenecks. To this end, we",
+      "url": "http://arxiv.org/abs/2410.12532v3"
+    },
+    {
+      "title": "Augmenting the action space with conventions to improve multi-agent cooperation in Hanabi",
+      "authors": [
+        "F. Bredell",
+        "H. A. Engelbrecht",
+        "J. C. Schoeman"
+      ],
+      "year": 2024,
+      "arxiv_id": "2412.06333v3",
+      "summary": "The card game Hanabi is considered a strong medium for the testing and development of multi-agent reinforcement learning (MARL) algorithms, due to its cooperative nature, partial observability, limited communication and remarkable complexity. Previous research efforts have explored the capabilities of MARL algorithms within Hanabi, focusing largely on advanced architecture design and algorithmic manipulations to achieve state-of-the-art performance for various number of cooperators. However, thi",
+      "url": "http://arxiv.org/abs/2412.06333v3"
+    },
+    {
+      "title": "AOAD-MAT: Transformer-based multi-agent deep reinforcement learning model considering agents' order of action decisions",
+      "authors": [
+        "Shota Takayama",
+        "Katsuhide Fujita"
+      ],
+      "year": 2025,
+      "arxiv_id": "2510.13343v1",
+      "summary": "Multi-agent reinforcement learning focuses on training the behaviors of multiple learning agents that coexist in a shared environment. Recently, MARL models, such as the Multi-Agent Transformer (MAT) and ACtion dEpendent deep Q-learning (ACE), have significantly improved performance by leveraging sequential decision-making processes. Although these models can enhance performance, they do not explicitly consider the importance of the order in which agents make decisions. In this paper, we propose",
+      "url": "http://arxiv.org/abs/2510.13343v1"
+    },
+    {
+      "title": "From Model-Based Screening to Data-Driven Surrogates: A Multi-Stage Workflow for Exploring Stochastic Agent-Based Models",
+      "authors": [
+        "Paul Saves",
+        "Matthieu Mastio",
+        "Nicolas Verstaevel",
+        "Benoit Gaudou"
+      ],
+      "year": 2026,
+      "arxiv_id": "2604.03350v1",
+      "summary": "Systematic exploration of Agent-Based Models (ABMs) is challenged by the curse of dimensionality and their inherent stochasticity. We present a multi-stage pipeline integrating the systematic design of experiments with machine learning surrogates. Using a predator-prey case study, our methodology proceeds in two steps. First, an automated model-based screening identifies dominant variables, assesses outcome variability, and segments the parameter space. Second, we train Machine Learning models t",
+      "url": "http://arxiv.org/abs/2604.03350v1"
+    },
+    {
+      "title": "CompanionCast: Toward Social Collaboration with Multi-Agent Systems in Shared Experiences",
+      "authors": [
+        "Yiyang Wang",
+        "Chen Chen",
+        "Tica Lin",
+        "Vishnu Raj",
+        "Josh Kimball",
+        "Alex Cabral"
+      ],
+      "year": 2025,
+      "arxiv_id": "2512.10918v2",
+      "summary": "Shared experiences are fundamental to social connection, yet media consumption is increasingly solitary. While AI companions offer real-time reactions and emotional regulation, existing systems either rely on single-agent designs or lack the social awareness and multi-party interaction required to replicate authentic group dynamics. We present CompanionCast, a general framework for orchestrating multiple specialized AI agents as social collaborators within a live shared context. CompanionCast in",
+      "url": "http://arxiv.org/abs/2512.10918v2"
+    },
+    {
+      "title": "Agentic Social Affordance Framework (ASAF): Agent Identity Design as a Collaboration Interface in Multi-Agent Systems",
+      "authors": [
+        "Meng-Han Lee"
+      ],
+      "year": 2026,
+      "arxiv_id": "2606.09832v2",
+      "summary": "As AI systems evolve from single agents to multi-agent architectures, a critical design dimension has been overlooked: how the social identity of individual agents shapes human behavior within the collaboration. This paper introduces the Agentic Social Affordance Framework (ASAF), a theoretical framework extending Social Affordance theory to multi-agent AI systems. We propose that agent identity design functions as a collaboration interface--structuring how users perceive and engage with each ag",
+      "url": "http://arxiv.org/abs/2606.09832v2"
+    },
+    {
+      "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
+      "authors": [
+        " LIGO Scientific Collaboration",
+        " Virgo Collaboration",
+        "Fermi GBM",
+        " INTEGRAL",
+        "IceCube Collaboration",
+        "AstroSat Cadmium Zinc Telluride Imager Team"
+      ],
+      "year": 2017,
+      "arxiv_id": "1710.05833v2",
+      "summary": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^",
+      "url": "http://arxiv.org/abs/1710.05833v2"
+    },
+    {
+      "title": "AWAKE Input to the European Strategy for Particle Physics Update on behalf of the AWAKE Collaboration",
+      "authors": [
+        "E. Gschwendtner",
+        "P. Muggli",
+        "M. Turner",
+        "AWAKE Collaboration"
+      ],
+      "year": 2025,
+      "arxiv_id": "2504.00577v1",
+      "summary": "The Advanced Wakefield Experiment, AWAKE, is a well-established international collaboration and aims to develop the proton-driven plasma wakefield acceleration of electron bunches to energies and qualities suitable for first particle physics applications, such as strong-field QED and fixed target experiments ($\\sim$50-200GeV). Numerical simulations show that these energies can be reached with an average accelerating gradient of $\\sim1$GeV/m in a single proton-driven plasma wakefield stage. This ",
+      "url": "http://arxiv.org/abs/2504.00577v1"
+    }
+  ],
+  "information bottleneck context sharing multi-agent LLM": [
+    {
+      "title": "A Survey of Multi-Agent Deep Reinforcement Learning with Communication",
+      "authors": [
+        "Changxi Zhu",
+        "Mehdi Dastani",
+        "Shihan Wang"
+      ],
+      "year": 2022,
+      "arxiv_id": "2203.08975v2",
+      "summary": "Communication is an effective mechanism for coordinating the behaviors of multiple agents, broadening their views of the environment, and to support their collaborations. In the field of multi-agent deep reinforcement learning (MADRL), agents can improve the overall learning performance and achieve their objectives by communication. Agents can communicate various types of messages, either to all agents or to specific agent groups, or conditioned on specific constraints. With the growing body of ",
+      "url": "http://arxiv.org/abs/2203.08975v2"
+    },
+    {
+      "title": "Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claude Code",
+      "authors": [
+        "Muhammad Haseeb"
+      ],
+      "year": 2025,
+      "arxiv_id": "2508.08322v1",
+      "summary": "Large Language Models (LLMs) have shown promise in automating code generation and software engineering tasks, yet they often struggle with complex, multi-file projects due to context limitations and knowledge gaps. We propose a novel context engineering workflow that combines multiple AI components: an Intent Translator (GPT-5) for clarifying user requirements, an Elicit-powered semantic literature retrieval for injecting domain knowledge, NotebookLM-based document synthesis for contextual under",
+      "url": "http://arxiv.org/abs/2508.08322v1"
+    },
+    {
+      "title": "A Methodology to Engineer and Validate Dynamic Multi-level Multi-agent Based Simulations",
+      "authors": [
+        "Jean-Baptiste Soyez",
+        "Gildas Morvan",
+        "Daniel Dupont",
+        "Rochdi Merzouki"
+      ],
+      "year": 2013,
+      "arxiv_id": "1311.5108v1",
+      "summary": "This article proposes a methodology to model and simulate complex systems, based on IRM4MLS, a generic agent-based meta-model able to deal with multi-level systems. This methodology permits the engineering of dynamic multi-level agent-based models, to represent complex systems over several scales and domains of interest. Its goal is to simulate a phenomenon using dynamically the lightest representation to save computer resources without loss of information. This methodology is based on two mecha",
+      "url": "http://arxiv.org/abs/1311.5108v1"
+    },
+    {
+      "title": "MedAide: Information Fusion and Anatomy of Medical Intents via LLM-based Agent Collaboration",
+      "authors": [
+        "Dingkang Yang",
+        "Jinjie Wei",
+        "Mingcheng Li",
+        "Jiyao Liu",
+        "Lihao Liu",
+        "Ming Hu"
+      ],
+      "year": 2024,
+      "arxiv_id": "2410.12532v3",
+      "summary": "In healthcare intelligence, the ability to fuse heterogeneous, multi-intent information from diverse clinical sources is fundamental to building reliable decision-making systems. Large Language Model (LLM)-driven information interaction systems currently showing potential promise in the healthcare domain. Nevertheless, they often suffer from information redundancy and coupling when dealing with complex medical intents, leading to severe hallucinations and performance bottlenecks. To this end, we",
+      "url": "http://arxiv.org/abs/2410.12532v3"
+    },
+    {
+      "title": "Augmenting the action space with conventions to improve multi-agent cooperation in Hanabi",
+      "authors": [
+        "F. Bredell",
+        "H. A. Engelbrecht",
+        "J. C. Schoeman"
+      ],
+      "year": 2024,
+      "arxiv_id": "2412.06333v3",
+      "summary": "The card game Hanabi is considered a strong medium for the testing and development of multi-agent reinforcement learning (MARL) algorithms, due to its cooperative nature, partial observability, limited communication and remarkable complexity. Previous research efforts have explored the capabilities of MARL algorithms within Hanabi, focusing largely on advanced architecture design and algorithmic manipulations to achieve state-of-the-art performance for various number of cooperators. However, thi",
+      "url": "http://arxiv.org/abs/2412.06333v3"
+    },
+    {
+      "title": "How Does Information Bottleneck Help Deep Learning?",
+      "authors": [
+        "Kenji Kawaguchi",
+        "Zhun Deng",
+        "Xu Ji",
+        "Jiaoyang Huang"
+      ],
+      "year": 2023,
+      "arxiv_id": "2305.18887v1",
+      "summary": "Numerous deep learning algorithms have been inspired by and understood via the notion of information bottleneck, where unnecessary information is (often implicitly) minimized while task-relevant information is maximized. However, a rigorous argument for justifying why it is desirable to control information bottlenecks has been elusive. In this paper, we provide the first rigorous learning theory for justifying the benefit of information bottleneck in deep learning by mathematically relating info",
+      "url": "http://arxiv.org/abs/2305.18887v1"
+    },
+    {
+      "title": "AOAD-MAT: Transformer-based multi-agent deep reinforcement learning model considering agents' order of action decisions",
+      "authors": [
+        "Shota Takayama",
+        "Katsuhide Fujita"
+      ],
+      "year": 2025,
+      "arxiv_id": "2510.13343v1",
+      "summary": "Multi-agent reinforcement learning focuses on training the behaviors of multiple learning agents that coexist in a shared environment. Recently, MARL models, such as the Multi-Agent Transformer (MAT) and ACtion dEpendent deep Q-learning (ACE), have significantly improved performance by leveraging sequential decision-making processes. Although these models can enhance performance, they do not explicitly consider the importance of the order in which agents make decisions. In this paper, we propose",
+      "url": "http://arxiv.org/abs/2510.13343v1"
+    },
+    {
+      "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+      "authors": [
+        "Weizhou Shen",
+        "Chenliang Li",
+        "Hongzhan Chen",
+        "Ming Yan",
+        "Xiaojun Quan",
+        "Hehong Chen"
+      ],
+      "year": 2024,
+      "arxiv_id": "2401.07324v3",
+      "summary": "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion. The challenge of tool use demands that LLMs not only understand user queries and generate answers accurately but also excel in task planning, tool invocation, and result summarization. While traditional works focus on training a single LLM with all these capabilities, performance ",
+      "url": "http://arxiv.org/abs/2401.07324v3"
+    },
+    {
+      "title": "Thucy: An LLM-based Multi-Agent System for Claim Verification across Relational Databases",
+      "authors": [
+        "Michael Theologitis",
+        "Dan Suciu"
+      ],
+      "year": 2025,
+      "arxiv_id": "2512.03278v2",
+      "summary": "In today's age, it is becoming increasingly difficult to decipher truth from lies. Every day, politicians, media outlets, and public figures make conflicting claims -- often about topics that can, in principle, be verified against structured data. For instance, statements about crime rates, economic growth or healthcare can all be verified against official public records and structured datasets. Building a system that can automatically do that would have sounded like science fiction just a few y",
+      "url": "http://arxiv.org/abs/2512.03278v2"
+    },
+    {
+      "title": "The Sufficiency-Conciseness Trade-off in LLM Self-Explanation from an Information Bottleneck Perspective",
+      "authors": [
+        "Ali Zahedzadeh",
+        "Behnam Bahrak"
+      ],
+      "year": 2026,
+      "arxiv_id": "2602.14002v1",
+      "summary": "Large Language Models increasingly rely on self-explanations, such as chain of thought reasoning, to improve performance on multi step question answering. While these explanations enhance accuracy, they are often verbose and costly to generate, raising the question of how much explanation is truly necessary. In this paper, we examine the trade-off between sufficiency, defined as the ability of an explanation to justify the correct answer, and conciseness, defined as the reduction in explanation ",
+      "url": "http://arxiv.org/abs/2602.14002v1"
+    },
+    {
+      "title": "From Model-Based Screening to Data-Driven Surrogates: A Multi-Stage Workflow for Exploring Stochastic Agent-Based Models",
+      "authors": [
+        "Paul Saves",
+        "Matthieu Mastio",
+        "Nicolas Verstaevel",
+        "Benoit Gaudou"
+      ],
+      "year": 2026,
+      "arxiv_id": "2604.03350v1",
+      "summary": "Systematic exploration of Agent-Based Models (ABMs) is challenged by the curse of dimensionality and their inherent stochasticity. We present a multi-stage pipeline integrating the systematic design of experiments with machine learning surrogates. Using a predator-prey case study, our methodology proceeds in two steps. First, an automated model-based screening identifies dominant variables, assesses outcome variability, and segments the parameter space. Second, we train Machine Learning models t",
+      "url": "http://arxiv.org/abs/2604.03350v1"
+    },
+    {
+      "title": "Don't Just Demo, Teach Me the Principles: A Principle-Based Multi-Agent Prompting Strategy for Text Classification",
+      "authors": [
+        "Peipei Wei",
+        "Dimitris Dimitriadis",
+        "Yan Xu",
+        "Mingwei Shen"
+      ],
+      "year": 2025,
+      "arxiv_id": "2502.07165v1",
+      "summary": "We present PRINCIPLE-BASED PROMPTING, a simple but effective multi-agent prompting strategy for text classification. It first asks multiple LLM agents to independently generate candidate principles based on analysis of demonstration samples with or without labels, consolidates them into final principles via a finalizer agent, and then sends them to a classifier agent to perform downstream classification tasks. Extensive experiments on binary and multi-class classification datasets with different",
+      "url": "http://arxiv.org/abs/2502.07165v1"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+# Research State — Central Project Tracking
+# Phase 1: Literature review + problem definition + RQ approval
+
+project:
+  title: "Adaptive Task Decomposition and Context-Aware Distribution in Hierarchical LLM-Based Multi-Agent Systems"
+  working_title: true
+  question: "How should a Distributor jointly select an Executor and provision the minimal sufficient context so hierarchical LLM multi-agent systems improve task success, cost, and robustness?"
+  status: active
+  started: "2026-12-14"
+  domain: "LLM multi-agent systems / hierarchical orchestration / context-aware routing"
+  phase: "literature_and_rq_approval"
+  focus_component: "Distributor decision-making (executor selection + context provisioning)"
+
+architecture:
+  planner: "Understands the task and decomposes it into subtasks"
+  distributor: "Selects appropriate Executor and determines information it needs (PRIMARY RESEARCH INTEREST)"
+  executors: "Perform assigned subtasks and return results"
+
+literature:
+  key_papers:
+    - id: "hong2023metagpt"
+      title: "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework"
+      authors: "Hong et al."
+      year: 2023
+      relevance: "SOP-driven role hierarchy; fixed workflow, weak adaptive distribution"
+    - id: "wu2023autogen"
+      title: "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation"
+      authors: "Wu et al."
+      year: 2023
+      relevance: "Conversation patterns; routing is implicit in chat topology"
+    - id: "li2023camel"
+      title: "CAMEL: Communicative Agents for Mind Exploration of Large Language Model Society"
+      authors: "Li et al."
+      year: 2023
+      relevance: "Role-playing inception; no dedicated distributor"
+    - id: "qian2023chatdev"
+      title: "ChatDev: Communicative Agents for Software Development"
+      authors: "Qian et al."
+      year: 2023
+      relevance: "Chat chain hierarchy; fixed phase handoffs"
+    - id: "shen2023hugginggpt"
+      title: "HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face"
+      authors: "Shen et al."
+      year: 2023
+      relevance: "Early planner + model selection; selects models, not context packages"
+    - id: "chen2023agentverse"
+      title: "AgentVerse: Facilitating Multi-Agent Collaboration and Exploring Emergent Behaviors"
+      authors: "Chen et al."
+      year: 2023
+      relevance: "Dynamic recruitment; limited formal context provisioning"
+    - id: "liu2023dylan"
+      title: "A Dynamic LLM-Powered Agent Network for Task-Oriented Agent Collaboration"
+      authors: "Liu et al."
+      year: 2023
+      relevance: "Dynamic team formation / communication topology"
+    - id: "guo2024challenges"
+      title: "LLM Multi-Agent Systems: Challenges and Open Problems"
+      authors: "Guo et al."
+      year: 2024
+      relevance: "Flags unresolved context alignment across overall/agent/peer contexts"
+    - id: "guo2024survey"
+      title: "Large Language Model based Multi-Agents: A Survey of Progress and Challenges"
+      authors: "Guo et al."
+      year: 2024
+      relevance: "Field survey of planning, memory, communication"
+    - id: "tran2025collab"
+      title: "Multi-Agent Collaboration Mechanisms: A Survey of LLMs"
+      authors: "Tran et al."
+      year: 2025
+      relevance: "Taxonomy of collaboration structures and strategies"
+    - id: "ong2024routellm"
+      title: "RouteLLM: Learning to Route LLMs with Preference Data"
+      authors: "Ong et al."
+      year: 2024
+      relevance: "Learned model routing for cost/quality; not hierarchical context"
+    - id: "zhu2024redel"
+      title: "ReDel: A Toolkit for LLM-Powered Recursive Multi-Agent Systems"
+      authors: "Zhu et al."
+      year: 2024
+      relevance: "Recursive delegation schemes; parent chooses task text for child"
+    - id: "wang2024megaagent"
+      title: "MegaAgent: A Large-Scale Autonomous LLM-based Multi-Agent System Without Predefined SOPs"
+      authors: "Wang et al."
+      year: 2024
+      relevance: "Hierarchical admin/recruit; distribution entangled with planning"
+    - id: "fang2025halo"
+      title: "HALO: Hierarchical Autonomous Logic-Oriented Orchestration for Multi-Agent LLM Systems"
+      authors: "Hou / Fang et al."
+      year: 2025
+      arxiv: "2505.13516"
+      relevance: "Planner + mid-level role design + executors; closest hierarchy but instantiates roles rather than context-aware distribution"
+      tier: B
+    - id: "infiagent2025"
+      title: "InfiAgent: Self-Evolving Pyramid Agent Framework for Infinite Scenarios"
+      authors: "InfiAgent team"
+      year: 2025
+      relevance: "Agent-as-tool routing in pyramid DAG; routing without joint context optimization"
+      tier: B
+    - id: "ushio2025dcipher"
+      title: "D-CIPHER: Dynamic Collaborative Intelligent Multi-Agent System with Planner and Heterogeneous Executors"
+      authors: "Ushio et al."
+      year: 2025
+      relevance: "Planner-Executor with fresh executor contexts; Planner both plans and delegates (no separate Distributor)"
+      tier: B
+    - id: "bmar2025"
+      title: "Budgeted Multi-Agent Routing: Adaptive Role Assignment and Communication Compression for Efficient LLM-Agent Collaboration"
+      authors: "Yang et al."
+      year: 2025
+      doi: "10.1109/ECCST68196.2025.11441200"
+      relevance: "TIER A — joint WHO + claim-evidence compression under budget; closest communication-efficiency competitor"
+      tier: A
+      must_differentiate: "compression != hierarchical context packaging"
+    - id: "grade2026"
+      title: "Route, Communicate, and Reason: Gated Routing and Adaptive Depth for Efficient Multi-Agent Reasoning (GRADE)"
+      authors: "Ghosh and Chakraborty"
+      year: 2026
+      arxiv: "2607.10836"
+      relevance: "TIER A — gates agent selection, hierarchy depth, communication, pruning; closest hierarchical WHO+comms prior"
+      tier: A
+      must_differentiate: "gating communication/depth != minimal-sufficient context packages"
+    - id: "competence2026"
+      title: "Competence-Aware Orchestration for LLM-Based Multi-Agent Systems"
+      authors: "Wang et al."
+      year: 2026
+      arxiv: "2610.13144"
+      relevance: "TIER A — competence-conditioned role activation + communication graph; WHO+topology not WHAT payload"
+      tier: A
+    - id: "cborch2026"
+      title: "CB-Orchestrator: Adaptive Workflow Optimization for LLM Agents via Contextual Bandits"
+      authors: "Sun et al."
+      year: 2026
+      relevance: "TIER A — bandit workflow orchestration; group with Symphony-Coord as WHO/workflow routers"
+      tier: A
+    - id: "symphony2026"
+      title: "Symphony-Coord: Adaptive Routing for Multi-Agent LLM Systems"
+      authors: "Symphony-Coord team"
+      year: 2026
+      relevance: "Contextual-bandit executor selection; strongest prior on WHO, weak on WHAT context"
+      tier: B
+    - id: "progrouter2026"
+      title: "ProgRouter: Online Progress-Guided Orchestration for Multi-Agent LLM Workflows"
+      authors: "ProgRouter team"
+      year: 2026
+      relevance: "Progress-aware LLM routing under budgets; selects models not context packages"
+      tier: B
+    - id: "cit2025"
+      title: "Capability Instruction Tuning: A New Paradigm for Dynamic LLM Routing"
+      authors: "CIT authors"
+      year: 2025
+      relevance: "Capability-aware routing via instruction tuning"
+      tier: B
+  novelty_check:
+    date: "2026-12-14"
+    sources: ["connectedpapers.com (HALO, BMAR graphs)", "citationtree.org (MetaGPT)"]
+    verdict: "Hierarchy/routing crowded; joint WHO+WHAT context packaging still open if differentiated from BMAR/GRADE"
+    notes_file: "literature/notes/closest_priors.md"
+  open_problems:
+    - "Context alignment across overall goal, agent role, and peer outputs remains unresolved (Guo et al. 2024)"
+    - "Distribution is usually entangled with planning or reduced to model/agent selection only"
+    - "Context provisioning is ad-hoc (full dump, truncate, or summary) rather than a principled decision"
+    - "Few systems treat WHO (executor) and WHAT (context package) as a joint decision under cost/latency constraints"
+    - "Adjacent work optimizes WHO + communication compression/gating (BMAR, GRADE) without hierarchical context-package design"
+    - "Limited evaluation isolating distributor quality from planner/executor quality"
+  evidence_gaps:
+    - "No established benchmark that measures context sufficiency vs over-provisioning in hierarchical MAS"
+    - "Weak theory/metrics for minimal sufficient context for a subtask given an executor"
+    - "Scarce ablations of distributor policies with planner and executor held fixed"
+    - "Limited study of adaptive redistribution after executor failure / partial success"
+    - "Need head-to-head baselines against BMAR-style compression and GRADE-style gated communication"
+
+hypotheses: []  # formed after RQ approval
+
+research_questions:
+  status: pending_human_approval
+  candidates:
+    - id: RQ1
+      text: "How can a Distributor formally represent and estimate the joint decision of (a) executor selection and (b) context provisioning for a given subtask?"
+    - id: RQ2
+      text: "Does context-aware distribution (selecting what information an Executor receives) improve task success and cost-efficiency over executor-only routing with fixed context policies?"
+    - id: RQ3
+      text: "What signals (capability match, dependency graph, uncertainty, prior executor outcomes, token budget) most determine Distributor decision quality?"
+    - id: RQ4
+      text: "How should the Distributor adaptively re-route or re-package context when Executors fail, return incomplete results, or when Planner revisions change the subtask graph?"
+
+experiments:
+  proxy_metric: ""  # lock after RQ approval
+  baseline_value: null
+  best_value: null
+  total_runs: 0
+  trajectory: []
+
+outer_loop:
+  cycle: 0
+  last_direction: null
+  last_reflection: ""
+
+workspace:
+  findings: "findings.md"
+  log: "research-log.md"
+  literature_dir: "literature/"
+  experiments_dir: "experiments/"
+  to_human_dir: "to_human/"
+  paper_dir: "paper/"

@@ -1,0 +1,11 @@
+# Research Log
+
+Chronological record of research decisions and actions. Append-only.
+
+| # | Date | Type | Summary |
+|---|------|------|---------|
+| 1 | 2026-12-14 | bootstrap | Scoped working title and Planner–Distributor–Executor architecture. Primary research interest locked on Distributor (executor selection + context provisioning). |
+| 2 | 2026-12-14 | bootstrap | Literature search via arXiv + web: hierarchical MAS, routing/dispatch, context engineering, RouteLLM/ProgRouter/Symphony-Coord, HALO/InfiAgent/D-CIPHER/MegaAgent/ReDel, and open-problem surveys. |
+| 3 | 2026-12-14 | bootstrap | Identified core gap: distribution is entangled with planning or reduced to WHO-only routing; WHAT context to send is under-theorized. Drafted RQ1–RQ4 for human approval. |
+| 4 | 2026-12-14 | report | Wrote `literature/survey.md`, `literature/problem_definition.md`, `literature/candidate_RQs.md`, and `to_human/01_literature_gap_RQs.md`. |
+| 5 | 2026-12-14 | novelty | Checked novelty via Connected Papers (HALO, BMAR graphs) and Citation Tree (MetaGPT). Hierarchy/routing crowded; joint WHO+WHAT packaging still open. Added Tier A must-cites: BMAR, GRADE (arXiv:2607.10836), Competence-Aware Orchestration (arXiv:2610.13144), CB-Orchestrator. Updated `literature/notes/closest_priors.md`, `findings.md`, survey §5/§7/§8/§10, `research-state.yaml`, and human brief. |
