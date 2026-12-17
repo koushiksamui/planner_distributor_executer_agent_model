@@ -233,7 +233,7 @@ This is direct motivation for a **context-aware Distributor**.
 8. **ProgRouter / RouteLLM** — strong routing under budgets, but model-centric.  
 9. **Guo et al. open problems** — conceptual warrant for context alignment work.
 
-Detailed differentiation notes: `literature/notes/closest_priors.md`.
+Detailed differentiation notes: `research/literature/notes/closest_priors.md`.
 
 ---
 
@@ -279,5 +279,5 @@ If needed later, the title can be sharpened to emphasize distribution/context, e
 21. Wang et al., 2026. Competence-Aware Orchestration. arXiv:2610.13144  
 22. Sun et al., 2026. CB-Orchestrator (contextual-bandit workflow optimization).  
 
-Raw search dumps: `literature/arxiv_search_raw.json`, `literature/key_papers_meta.json`.  
-Must-cite differentiation notes: `literature/notes/closest_priors.md`.
+Raw search dumps: `research/literature/arxiv_search_raw.json`, `research/literature/key_papers_meta.json`.  
+Must-cite differentiation notes: `research/literature/notes/closest_priors.md`.

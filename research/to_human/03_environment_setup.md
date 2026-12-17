@@ -4,7 +4,7 @@ You asked to set up the initial environment. This is the checklist.
 
 ## What “environment” means here
 
-1. A private Python install for this project (`.venv`) so packages do not collide with other work.
+1. A private Miniconda environment for this project (`pde-agents`) so packages do not collide with other work.
 2. Libraries for LLM calls, tables, plots, and the Hungarian assignment oracle.
 3. A mock LLM so you can run the pipeline before paying for API calls.
 4. A starter Planner → Distributor → Executor skeleton.
@@ -23,15 +23,15 @@ On that machine:
 
 ```bash
 cd ~/Planner_Distributer_Executer_Agents
-source .venv/bin/activate
-python scripts/smoke_test.py
+conda activate pde-agents
+python code/scripts/smoke_test.py
 ```
 
 ## Commands
 
 ```powershell
 cd C:\Users\samui\Planner_Distributer_Executer_Agents
-.\scripts\setup.ps1
+.\code\scripts\setup.ps1
 ```
 
 If PowerShell blocks activation:
@@ -43,15 +43,15 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 Then activate:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
-python scripts\smoke_test.py
+conda activate pde-agents
+python code\scripts\smoke_test.py
 ```
 
 ## What success looks like
 
 - Smoke test prints `OK: environment works in mock mode`
 - `pytest -q` passes
-- `.env` exists and is gitignored
+- `code/.env` exists and is gitignored
 
 ## What you still need to choose
 
@@ -63,5 +63,5 @@ Until you add a key, leave `LLM_PROVIDER=mock`.
 ## Do not do yet
 
 - Do not install a huge training stack (PyTorch full training) unless you later choose local model fine-tuning.
-- Do not commit `.env`.
+- Do not commit `code/.env`.
 - Do not start large experiments before RQ approval and a locked metric.

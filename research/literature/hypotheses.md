@@ -9,4 +9,4 @@ Status: draft — refine after RQ approval
 | H3 | RQ3 | Dependency outputs + capability match matter more than long raw history; uncertainty helps cost/retries | Ablations |
 | H4 | RQ4 | After failure, revise both route and context beats retry-same or re-route-same-context | Failure-injection study |
 
-Full beginner explanation: `to_human/02_beginner_RQs_hypotheses_howto.md`
+Full beginner explanation: `research/to_human/02_beginner_RQs_hypotheses_howto.md`

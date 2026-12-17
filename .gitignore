@@ -1,4 +1,4 @@
-# Virtual environment
+# Local virtual environments. The project environment is the Miniconda env "pde-agents".
 .venv/
 venv/
 env/
@@ -23,10 +23,10 @@ build/
 .ipynb_checkpoints/
 
 # Experiment outputs (keep folder, ignore bulky runs)
-data/raw/
-data/runs/
-experiments/**/results/
-experiments/**/logs/
+research/data/raw/
+research/data/runs/
+research/experiments/**/results/
+research/experiments/**/logs/
 *.log
 
 # OS / editor

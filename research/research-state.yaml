@@ -9,7 +9,7 @@ project:
   started: "2026-12-14"
   domain: "LLM multi-agent systems / hierarchical orchestration / context-aware routing"
   phase: "literature_and_rq_approval"
-  environment: "venv_ready_mock_llm"
+  environment: "miniconda_pde_agents_mock_llm"
   focus_component: "Distributor decision-making (executor selection + context provisioning)"
 
 architecture:
@@ -154,7 +154,7 @@ literature:
     date: "2026-12-14"
     sources: ["connectedpapers.com (HALO, BMAR graphs)", "citationtree.org (MetaGPT)"]
     verdict: "Hierarchy/routing crowded; joint WHO+WHAT context packaging still open if differentiated from BMAR/GRADE"
-    notes_file: "literature/notes/closest_priors.md"
+    notes_file: "research/literature/notes/closest_priors.md"
   open_problems:
     - "Context alignment across overall goal, agent role, and peer outputs remains unresolved (Guo et al. 2024)"
     - "Distribution is usually entangled with planning or reduced to model/agent selection only"
@@ -220,9 +220,9 @@ outer_loop:
   last_reflection: ""
 
 workspace:
-  findings: "findings.md"
-  log: "research-log.md"
-  literature_dir: "literature/"
-  experiments_dir: "experiments/"
-  to_human_dir: "to_human/"
-  paper_dir: "paper/"
+  findings: "research/findings.md"
+  log: "research/research-log.md"
+  literature_dir: "research/literature/"
+  experiments_dir: "research/experiments/"
+  to_human_dir: "research/to_human/"
+  paper_dir: "research/paper/"

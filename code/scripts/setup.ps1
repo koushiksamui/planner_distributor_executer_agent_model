@@ -1,26 +1,37 @@
-# Initial environment setup for Windows PowerShell
+# Initial environment setup for Windows PowerShell (Miniconda)
 $ErrorActionPreference = "Stop"
-Set-Location (Split-Path $PSScriptRoot -Parent)
+$CodeRoot = Split-Path $PSScriptRoot -Parent
+$RepoRoot = Split-Path $CodeRoot -Parent
+Set-Location $RepoRoot
 
-Write-Host "Creating virtual environment..."
-if (-not (Test-Path ".venv")) {
-    python -m venv .venv
+$EnvName = "pde-agents"
+
+if (-not (Get-Command conda -ErrorAction SilentlyContinue)) {
+    Write-Error "Miniconda was not found. Install Miniconda, reopen PowerShell, then run this script again."
 }
 
-Write-Host "Activating venv and installing requirements..."
-& .\.venv\Scripts\python.exe -m pip install --upgrade pip
-& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$exists = conda env list | Select-String -Pattern "(^|\s)$EnvName(\s|$)"
+if (-not $exists) {
+    Write-Host "Creating conda environment '$EnvName'..."
+    conda env create -f (Join-Path $CodeRoot "environment.yml")
+} else {
+    Write-Host "Conda environment '$EnvName' already exists. Installing requirements..."
+    conda run -n $EnvName python -m pip install --upgrade pip
+    conda run -n $EnvName python -m pip install -r (Join-Path $CodeRoot "requirements.txt")
+}
 
-if (-not (Test-Path ".env")) {
-    Copy-Item ".env.example" ".env"
-    Write-Host "Created .env from .env.example (still using mock LLM until you add a key)."
+$EnvFile = Join-Path $CodeRoot ".env"
+$EnvExample = Join-Path $CodeRoot ".env.example"
+if (-not (Test-Path $EnvFile)) {
+    Copy-Item $EnvExample $EnvFile
+    Write-Host "Created code/.env from code/.env.example (still using mock LLM until you add a key)."
 }
 
 Write-Host "Running smoke test..."
-& .\.venv\Scripts\python.exe scripts\smoke_test.py
-& .\.venv\Scripts\python.exe -m pytest -q
+conda run -n $EnvName python (Join-Path $CodeRoot "scripts\smoke_test.py")
+conda run -n $EnvName --cwd $CodeRoot python -m pytest -q
 
 Write-Host ""
 Write-Host "Setup complete."
-Write-Host "Activate later with:  .\.venv\Scripts\Activate.ps1"
-Write-Host "Then run:             python scripts\smoke_test.py"
+Write-Host "Activate later with:  conda activate $EnvName"
+Write-Host "Then run:             python code\scripts\smoke_test.py"

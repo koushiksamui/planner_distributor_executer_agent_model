@@ -3,7 +3,7 @@ name = "pde-agents"
 version = "0.1.0"
 description = "Planner-Distributor-Executor research environment for context-aware LLM multi-agent distribution"
 requires-python = ">=3.11"
-readme = "README.md"
+readme = "../README.md"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

@@ -25,8 +25,8 @@ Most prior work optimizes (1) or folds both into the Planner. Surveys explicitly
 - Planner–Executor split: D-CIPHER (planner delegates; fresh executor contexts)  
 - Routing for cost/quality or progress: RouteLLM, ProgRouter, Symphony-Coord  
 
-Full survey: `literature/survey.md`  
-Problem formalization: `literature/problem_definition.md`
+Full survey: `research/literature/survey.md`  
+Problem formalization: `research/literature/problem_definition.md`
 
 ---
 
@@ -36,7 +36,7 @@ Problem formalization: `literature/problem_definition.md`
 
 ### Closest priors you must position against
 
-Updated after Connected Papers (HALO + BMAR graphs) + Citation Tree (MetaGPT) novelty check, 2026-12-14. Full notes: `literature/notes/closest_priors.md`.
+Updated after Connected Papers (HALO + BMAR graphs) + Citation Tree (MetaGPT) novelty check, 2026-12-14. Full notes: `research/literature/notes/closest_priors.md`.
 
 | Prior                      | Close because… | Still leaves room because… |
 |----------------------------|----------------|----------------------------|
@@ -66,7 +66,7 @@ Updated after Connected Papers (HALO + BMAR graphs) + Citation Tree (MetaGPT) no
 
 **Recommended package for first paper/chapter:** RQ1–RQ3, plus RQ4 if you want the word “Adaptive” in the title to be empirically earned.
 
-Details + approval checkboxes: `literature/candidate_RQs.md`
+Details + approval checkboxes: `research/literature/candidate_RQs.md`
 
 ---
 

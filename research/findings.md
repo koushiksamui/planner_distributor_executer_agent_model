@@ -18,11 +18,11 @@ Hierarchical LLM multi-agent systems commonly separate high-level planning from 
 
 Surveys (Guo et al., 2024) explicitly flag **context alignment** across (i) overall goal, (ii) agent-local task, and (iii) peer-provided information as unresolved. This supports treating the Distributor as a first-class research object whose decision is **joint**: executor identity **and** information provisioning.
 
-**Novelty check (2026-12-14, Connected Papers + Citation Tree):** Hierarchy/routing is crowded. Defensible gap remains **joint WHO+WHAT context packaging** in a Planner→Distributor→Executor stack. Must differentiate packaging from BMAR compression and GRADE communication gates. Full notes: `literature/notes/closest_priors.md`.
+**Novelty check (2026-12-14, Connected Papers + Citation Tree):** Hierarchy/routing is crowded. Defensible gap remains **joint WHO+WHAT context packaging** in a Planner→Distributor→Executor stack. Must differentiate packaging from BMAR compression and GRADE communication gates. Full notes: `research/literature/notes/closest_priors.md`.
 
 ## Key Results
 
-None yet (experiments not started). Literature synthesis is in `literature/survey.md`.
+None yet (experiments not started). Literature synthesis is in `research/literature/survey.md`.
 
 ## Patterns and Insights
 
@@ -43,7 +43,7 @@ None yet (experiments not started). Literature synthesis is in `literature/surve
 
 ## Open Questions
 
-- RQ candidates RQ1–RQ4 awaiting human approval (`literature/candidate_RQs.md`).
+- RQ candidates RQ1–RQ4 awaiting human approval (`research/literature/candidate_RQs.md`).
 - What proxy metric can score context sufficiency without gold-labeled minimal contexts?
 - Should the Distributor be an LLM policy, a learned bandit/classifier, or a hybrid?
 
