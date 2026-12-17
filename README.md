@@ -6,61 +6,128 @@ Working title: *Adaptive Task Decomposition and Context-Aware Distribution in Hi
 
 The main research object is the **Distributor**: it chooses **which Executor** runs a subtask **and what context** that Executor receives.
 
-## What you have on this machine
+| Agent | Job |
+|-------|-----|
+| Planner | Split the goal into subtasks |
+| Distributor | Choose an executor and a context package |
+| Executors | Solve the assigned subtask and return a result |
 
-- Windows
-- Python 3.13
-- NVIDIA RTX 4050 (6 GB). Useful later for small local models; first experiments can be API-only.
+## Architecture
 
-## Institute Linux workspace
+A user goal enters the Planner. The Planner asks the LLM to decompose that goal into subtasks. For each subtask, the Distributor makes one joint decision: **who** runs it and **what** context that executor sees. The chosen Executor calls the same LLM with only that context package, then its result is stored for later subtasks.
 
-Copied to:
-
-```text
-/fab3/rs/koushik.samui/Planner_Distributer_Executer_Agents
+```mermaid
+flowchart TD
+    goal["User goal"] --> planner["Planner"]
+    llm["LLM<br/>mock, API, or local server"] --> planner
+    llm --> executor["Selected Executor"]
+    planner -->|"subtasks<br/>id, capabilities, dependencies"| distributor["Distributor"]
+    profiles["Executor profiles<br/>coding, reasoning, writing"] --> distributor
+    prior["Earlier results"] --> distributor
+    distributor -->|"WHO: allocation policy<br/>WHAT: context package"| executor
+    executor -->|"output"| prior
+    executor --> results["Collected results"]
 ```
+
+The Distributor decision is `executor + context package`.
+
+| Choice | What it sets | Options in `code/configs/default.yaml` |
+|--------|----------------|----------------------------------------|
+| WHO | Which executor receives the subtask | `random`, `round_robin`, `capability_unaware`, `capability_aware`, `hungarian` |
+| WHAT | Which slices go into the context package | `full_dump`, `task_only`, `summary`, `proposed_package` |
+
+The starter configuration uses `capability_aware` and `task_only`. The three executor profiles are:
+
+| Executor | Role | Capabilities |
+|----------|------|----------------|
+| `exec_code` | coding | python, debugging, tests |
+| `exec_reason` | reasoning | math, logic, planning |
+| `exec_write` | writing | summarize, explain, report |
+
+A context package can carry a goal slice, the subtask text, outputs from dependency subtasks, constraints, and short memory slices. Each finished subtask is appended to the history so the next Distributor decision can see it.
+
+The first run uses a mock LLM, so the pipeline and tests work before any API key is added.
+
+## Specifications
+
+| Requirement | Detail |
+|-------------|--------|
+| Operating system | Linux, macOS, or Windows |
+| Git | Any current Git client |
+| Miniconda | [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install) with `conda` available in the terminal |
+| Python | 3.12, installed by the `pde-agents` environment in `code/environment.yml` |
+| Disk and network | Enough space for the Conda environment, plus a network connection the first time packages are installed |
+| API key | Optional. Leave `LLM_PROVIDER=mock` until you choose a provider |
+| GPU | Optional. The current pipeline calls an API or the mock model. A GPU is useful only if you later run a local model |
+
+Supported providers, set in `code/.env`:
+
+- `mock` — no key, no network call to a model
+- `openai`
+- `openrouter`
+- `groq`
+- `anthropic`
+- `local` — any OpenAI-compatible server (Ollama, LM Studio, vLLM)
+
+## Download
+
+Install [Git](https://git-scm.com/downloads) and [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install). Open a new terminal so `conda` is on your `PATH`, then clone the repository:
 
 ```bash
-ssh koushik.samui@172.16.2.17
-cd ~/Planner_Distributer_Executer_Agents
-conda activate pde-agents
-python code/scripts/smoke_test.py
+git clone https://github.com/koushiksamui/planner_distributor_executer_agent_model.git
+cd planner_distributor_executer_agent_model
 ```
 
-Or recreate the Miniconda environment:
+## Set up the environment
+
+Linux or macOS:
 
 ```bash
 bash code/scripts/setup.sh
 ```
 
-## Quick start (Windows PowerShell)
-
-```powershell
-cd C:\Users\samui\Planner_Distributer_Executer_Agents
-conda env create -f code\environment.yml
-conda activate pde-agents
-copy code\.env.example code\.env
-python code\scripts\smoke_test.py
-cd code
-pytest -q
-```
-
-Or run:
+Windows PowerShell:
 
 ```powershell
 .\code\scripts\setup.ps1
 ```
 
-The first smoke test uses `LLM_PROVIDER=mock`, so it works **before** you have an API key.
+The script creates a Miniconda environment named `pde-agents`, installs `code/requirements.txt`, copies `code/.env.example` to `code/.env` when that file is missing, and runs the smoke test plus `pytest`.
 
-## After the smoke test
+You can do the same steps yourself:
 
-1. Open `code/.env`.
-2. Set `LLM_PROVIDER` to one of: `openai`, `openrouter`, `groq`, `anthropic`, `local`.
-3. Paste only that provider’s key.
-4. Keep secrets in `code/.env`. Never commit it.
+```bash
+conda env create -f code/environment.yml
+conda activate pde-agents
+cp code/.env.example code/.env
+python code/scripts/smoke_test.py
+cd code
+pytest -q
+```
 
-Example:
+On Windows PowerShell, copy the env file with `copy code\.env.example code\.env`.
+
+Later sessions only need:
+
+```bash
+conda activate pde-agents
+python code/scripts/smoke_test.py
+```
+
+A successful smoke test prints `OK: environment works in mock mode`. `pytest -q` should report the Distributor unit tests as passed.
+
+## Configure a model
+
+Edit `code/.env`. Keep that file private. It is listed in `.gitignore`.
+
+Mock mode, the default:
+
+```env
+LLM_PROVIDER=mock
+LLM_MODEL=gpt-4o-mini
+```
+
+An API provider, for example OpenRouter:
 
 ```env
 LLM_PROVIDER=openrouter
@@ -68,13 +135,26 @@ LLM_MODEL=openai/gpt-4o-mini
 OPENROUTER_API_KEY=sk-or-...
 ```
 
+Use the matching variable for the other providers: `OPENAI_API_KEY`, `GROQ_API_KEY`, or `ANTHROPIC_API_KEY`.
+
+A local OpenAI-compatible server:
+
+```env
+LLM_PROVIDER=local
+LLM_BASE_URL=http://127.0.0.1:11434/v1
+LLM_MODEL=llama3.2
+LOCAL_API_KEY=ollama
+```
+
+Default experiment settings live in `code/configs/default.yaml`. The starter Distributor uses `capability_aware` executor selection and the `task_only` context policy.
+
 ## Project layout
 
 ```text
 research/                 notes, literature, and experiment records
-  literature/             papers, survey, RQs, hypotheses
-  experiments/            later protocol + results
-  data/                   later datasets and run tables
+  literature/             papers, survey, research questions, hypotheses
+  experiments/            protocols and results
+  data/                   datasets and run tables
   to_human/               beginner briefs
   paper/                  manuscript drafts
   findings.md
@@ -83,21 +163,13 @@ research/                 notes, literature, and experiment records
 
 code/                     runnable Planner–Distributor–Executor project
   configs/                experiment defaults
-  src/pde_agents/         Planner, Distributor, Executors, allocation/context policies
+  src/pde_agents/         Planner, Distributor, Executors, allocation and context policies
   scripts/                setup and smoke test
   tests/                  unit tests for Distributor decisions
-  requirements.txt
+  requirements.txt        Python packages
   environment.yml         Miniconda environment (name: pde-agents, Python 3.12)
-  pyproject.toml
+  pyproject.toml          pytest paths
 ```
-
-## Architecture reminder
-
-| Agent | Job |
-|-------|-----|
-| Planner | Split the goal into subtasks |
-| Distributor | Choose executor + context package |
-| Executors | Solve the assigned subtask |
 
 ## Research docs
 
