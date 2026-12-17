@@ -145,12 +145,10 @@ Planner and Executors remain in the architecture because the Distributor is only
 To attribute gains to the Distributor:
 
 1. **Freeze** Planner policy and Executor pool/prompts across compared methods.  
-2. Vary only Distributor policy:  
-   - random / round-robin assignment + full context  
-   - capability-match routing + full context  
-   - capability-match + summary context  
-   - proposed joint WHO+WHAT policy  
-3. Report: task success, cost (tokens/$), latency, retries, and a **context efficiency** proxy (e.g., tokens in \(c_v\) vs success; ablation of context components).
+2. Vary Distributor policy along two axes (see `literature/experiment_design_allocation.md`):  
+   - **WHO:** random → round-robin → capability-unaware → capability-aware → Hungarian oracle (small controlled)  
+   - **WHAT:** full dump / task-only / summary / proposed context package  
+3. Report: task success, cost (tokens/$), latency, retries, regret vs Hungarian (where applicable), and a **context efficiency** proxy (e.g., tokens in \(c_v\) vs success; ablation of context components).
 
 ---
 

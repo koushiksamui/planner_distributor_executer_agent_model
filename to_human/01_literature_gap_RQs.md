@@ -38,16 +38,16 @@ Problem formalization: `literature/problem_definition.md`
 
 Updated after Connected Papers (HALO + BMAR graphs) + Citation Tree (MetaGPT) novelty check, 2026-12-14. Full notes: `literature/notes/closest_priors.md`.
 
-| Prior | Close because… | Still leaves room because… |
-|-------|----------------|----------------------------|
-| **BMAR (2025)** | Adaptive role assignment + claim–evidence compression under budget | Compresses peer messages; not hierarchical context-*package* design |
-| **GRADE (2026)** | Gates agent selection, hierarchy depth, and when to communicate | Communication on/off + depth ≠ minimal-sufficient payload composition |
+| Prior                      | Close because… | Still leaves room because… |
+|----------------------------|----------------|----------------------------|
+| **BMAR (2025)**            | Adaptive role assignment + claim–evidence compression under budget | Compresses peer messages; not hierarchical context-*package* design |
+| **GRADE (2026)**           | Gates agent selection, hierarchy depth, and when to communicate | Communication on/off + depth ≠ minimal-sufficient payload composition |
 | **Competence-Aware Orchestration (2026)** | Adapts role activation + communication graph to backbone competence | Topology/WHO, not WHAT context each executor receives |
 | **CB-Orchestrator (2026)** | Contextual-bandit workflow optimization | Workflow routing family; no joint context packaging |
-| HALO | 3-level hierarchy | Mid-layer instantiates roles; not context-aware distribution over a pool |
-| Symphony-Coord | Adaptive executor routing | Optimizes WHO; context is selection feature, not payload |
-| D-CIPHER | Planner–Executor + clean contexts | Planner owns delegation; no separate Distributor science |
-| RouteLLM / ProgRouter | Strong routing under budgets | Model-centric; fixed/assumed query payload |
+| HALO                       | 3-level hierarchy | Mid-layer instantiates roles; not context-aware distribution over a pool |
+| Symphony-Coord             | Adaptive executor routing | Optimizes WHO; context is selection feature, not payload |
+| D-CIPHER                   | Planner–Executor + clean contexts | Planner owns delegation; no separate Distributor science |
+| RouteLLM / ProgRouter      | Strong routing under budgets | Model-centric; fixed/assumed query payload |
 | Guo et al. 2024 open problems | Names context alignment gap | Problem statement, not a solution |
 
 **Positioning one-liner:** BMAR/GRADE improve *whom* to call and *how cheaply* agents talk; we study *what information package* a Distributor should send with each assignment.

@@ -9,6 +9,7 @@ project:
   started: "2026-12-14"
   domain: "LLM multi-agent systems / hierarchical orchestration / context-aware routing"
   phase: "literature_and_rq_approval"
+  environment: "venv_ready_mock_llm"
   focus_component: "Distributor decision-making (executor selection + context provisioning)"
 
 architecture:
@@ -168,7 +169,31 @@ literature:
     - "Limited study of adaptive redistribution after executor failure / partial success"
     - "Need head-to-head baselines against BMAR-style compression and GRADE-style gated communication"
 
-hypotheses: []  # formed after RQ approval
+hypotheses:
+  - id: H1
+    rq: RQ1
+    statement: "A Distributor decision can be represented as delta=(agent, context_package) with a structured context schema sufficient for comparable policies and ablations."
+    status: pending
+    priority: high
+    motivation: "Makes the research object explicit so experiments are science, not only engineering."
+  - id: H2
+    rq: RQ2
+    statement: "Joint executor+context distribution achieves higher task success at equal or lower token cost than executor-only routing with fixed context policies."
+    status: pending
+    priority: high
+    motivation: "Main empirical claim of the project."
+  - id: H3
+    rq: RQ3
+    statement: "Dependency outputs and capability match contribute more to success than raw history length; uncertainty/prior-failure signals mainly reduce retries and cost."
+    status: pending
+    priority: medium
+    motivation: "Explains mechanism; needed for a strong paper narrative."
+  - id: H4
+    rq: RQ4
+    statement: "After executor failure, jointly revising routing and context outperforms retry-same and re-route-with-same-context."
+    status: pending
+    priority: medium
+    motivation: "Supports the Adaptive claim in the working title."
 
 research_questions:
   status: pending_human_approval
