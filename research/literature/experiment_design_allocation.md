@@ -11,9 +11,11 @@
 
 | ID | Setting | Role |
 |----|---------|------|
-| S0 | Single agent | Weak baseline (no hierarchy) |
-| S1 | Planner → Executors (planner assigns / delegates) | Architectural baseline (no separate Distributor) |
+| S0 | Single agent | Weak baseline (no hierarchy). Proposed paper base: ReAct (Yao et al., 2023) |
+| S1 | Planner → Executors (planner assigns / delegates) | Architectural baseline (no separate Distributor). Proposed paper base: D-CIPHER pattern (Ushio et al., 2025); public numbers companion: ReWOO |
 | S2 | Planner → Distributor → Executors | Full proposed stack |
+
+Paper check and first-run proposal: `research/literature/notes/base_models.md`, `research/experiments/base_model_proposal.md`.
 
 Freeze Planner decomposition and Executor prompts/tools when comparing allocation policies inside S2.
 

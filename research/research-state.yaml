@@ -103,6 +103,21 @@ literature:
       year: 2025
       relevance: "Planner-Executor with fresh executor contexts; Planner both plans and delegates (no separate Distributor)"
       tier: B
+      role: "S1 architecture base"
+    - id: "yao2023react"
+      title: "ReAct: Synergizing Reasoning and Acting in Language Models"
+      authors: "Yao et al."
+      year: 2023
+      arxiv: "2210.03629"
+      relevance: "Canonical single-agent thought-action-observation loop; S0 baseline"
+      role: "S0 single-agent base"
+    - id: "xu2023rewoo"
+      title: "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models"
+      authors: "Xu et al."
+      year: 2023
+      arxiv: "2305.18323"
+      relevance: "Planner-Worker-Solver split; reports ReAct comparison on HotpotQA with large token savings"
+      role: "S1 public-benchmark companion"
     - id: "bmar2025"
       title: "Budgeted Multi-Agent Routing: Adaptive Role Assignment and Communication Compression for Efficient LLM-Agent Collaboration"
       authors: "Yang et al."
@@ -213,6 +228,20 @@ experiments:
   best_value: null
   total_runs: 0
   trajectory: []
+  proposed_bases:
+    s0: "ReAct single agent (Yao et al., 2023)"
+    s1: "D-CIPHER-style Planner-Executor (Ushio et al., 2025); public companion ReWOO (Xu et al., 2023)"
+    s2: "Planner-Distributor-Executor (this project)"
+    notes: "research/literature/notes/base_models.md"
+    proposal: "research/experiments/base_model_proposal.md"
+    status: "pending_human_lock"
+  proposed_benchmark:
+    primary: "AppWorld"
+    first_split: "dev"
+    paper_split: "test_normal"
+    metric: "task_goal_completion"
+    notes: "research/literature/notes/benchmark_choice.md"
+    status: "pending_human_lock"
 
 outer_loop:
   cycle: 0

@@ -24,6 +24,8 @@ Surveys (Guo et al., 2024) explicitly flag **context alignment** across (i) over
 
 None yet (experiments not started). Literature synthesis is in `research/literature/survey.md`.
 
+**Base-model check (2026-12-17):** S0 = ReAct (Yao et al., 2023); S1 = D-CIPHER-style Planner–Executor (Ushio et al., 2025); ReWOO (Xu et al., 2023) kept as the public ReAct vs Planner–Worker number companion. Checked reported results and the first experiment proposal: `research/literature/notes/base_models.md`, `research/experiments/base_model_proposal.md`. These are paper numbers, not our replications.
+
 ## Patterns and Insights
 
 - Systems that improve hierarchy often improve **decomposition** or **team formation**, not the **information interface** between planner output and executor input.
@@ -44,6 +46,8 @@ None yet (experiments not started). Literature synthesis is in `research/literat
 ## Open Questions
 
 - RQ candidates RQ1–RQ4 awaiting human approval (`research/literature/candidate_RQs.md`).
+- Lock S0/S1 base models and first domain (`research/experiments/base_model_proposal.md`).
+- Recommended first benchmark: AppWorld `dev` (`research/literature/notes/benchmark_choice.md`).
 - What proxy metric can score context sufficiency without gold-labeled minimal contexts?
 - Should the Distributor be an LLM policy, a learned bandit/classifier, or a hybrid?
 

@@ -22,7 +22,7 @@ flowchart TD
     llm["LLM<br/>mock, API, or local server"] --> planner
     llm --> executor["Selected Executor"]
     planner -->|"subtasks<br/>id, capabilities, dependencies"| distributor["Distributor"]
-    profiles["Executor profiles<br/>coding, reasoning, writing"] --> distributor
+    profiles["Executor profiles<br/>e.g., coding, reasoning, writing"] --> distributor
     prior["Earlier results"] --> distributor
     distributor -->|"WHO: allocation policy<br/>WHAT: context package"| executor
     executor -->|"output"| prior
@@ -177,5 +177,8 @@ code/                     runnable Planner–Distributor–Executor project
 - `research/literature/problem_definition.md`
 - `research/literature/candidate_RQs.md`
 - `research/literature/hypotheses.md`
+- `research/literature/notes/base_models.md`
+- `research/literature/notes/benchmark_choice.md`
+- `research/experiments/base_model_proposal.md`
 - `research/to_human/02_beginner_RQs_hypotheses_howto.md`
 - `research/to_human/03_environment_setup.md`

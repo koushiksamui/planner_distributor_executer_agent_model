@@ -14,3 +14,5 @@ Chronological record of research decisions and actions. Append-only.
 | 7 | 2026-12-16 | bootstrap | Initial environment: Python 3.13 venv, requirements, mock LLM, Planner/Distributor/Executor skeleton. Smoke test and 2 unit tests passed without an API key. |
 | 8 | 2026-12-17 | organize | Split the repo into `research/` (literature, notes, logs, briefs) and `code/` (package, tests, configs, scripts). |
 | 9 | 2026-12-17 | environment | Replaced the project venv with the Miniconda env `pde-agents` (Python 3.12). Smoke test and unit tests passed. |
+| 10 | 2026-12-17 | literature | Checked base papers for the first experiment: ReAct as single-agent S0, D-CIPHER as Planner–Executor S1, ReWOO as public ReAct/Planner–Worker companion. Recorded verified reported results and a base-model experiment proposal. CTF kept out of the public eval domain. |
+| 11 | 2026-12-17 | design | Recommended AppWorld as the shared first benchmark because ReAct and D-CIPHER used different original sets. First run on AppWorld `dev`; HotpotQA optional side check; CTF unused. |
