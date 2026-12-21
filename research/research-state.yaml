@@ -9,7 +9,7 @@ project:
   started: "2026-12-14"
   domain: "LLM multi-agent systems / hierarchical orchestration / context-aware routing"
   phase: "literature_and_rq_approval"
-  environment: "miniconda_pde_agents_mock_llm"
+  environment: "miniconda_pde_agents_huggingface_local"
   focus_component: "Distributor decision-making (executor selection + context provisioning)"
 
 architecture:
@@ -242,6 +242,19 @@ experiments:
     metric: "task_goal_completion"
     notes: "research/literature/notes/benchmark_choice.md"
     status: "pending_human_lock"
+    wiring_env: "mini_tools"
+  llm:
+    provider: huggingface
+    model: "mistralai/Mistral-7B-Instruct-v0.3"
+    load_in_4bit: true
+    device: "cuda:0"
+    note: "Use CUDA_VISIBLE_DEVICES=<A100> then HF_DEVICE=cuda:0"
+  baselines:
+    s0_react:
+      status: "implemented_verified_mini_tools"
+      script: "code/scripts/run_react_baseline.py"
+      notes: "research/experiments/s0_react_baseline.md"
+
 
 outer_loop:
   cycle: 0

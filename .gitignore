@@ -41,3 +41,7 @@ huggingface/
 *.pt
 *.bin
 *.gguf
+*.safetensors
+
+# Local experiment dumps
+research/data/runs/

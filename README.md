@@ -57,17 +57,33 @@ The first run uses a mock LLM, so the pipeline and tests work before any API key
 | Miniconda | [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install) with `conda` available in the terminal |
 | Python | 3.12, installed by the `pde-agents` environment in `code/environment.yml` |
 | Disk and network | Enough space for the Conda environment, plus a network connection the first time packages are installed |
-| API key | Optional. Leave `LLM_PROVIDER=mock` until you choose a provider |
-| GPU | Optional. The current pipeline calls an API or the mock model. A GPU is useful only if you later run a local model |
+| Local LLM | Hugging Face model via `LLM_PROVIDER=huggingface` (default). Install `code/requirements-hf.txt` |
+| GPU | Recommended for local Hugging Face inference. Shared GPUs on this host often have ~6–8 GB free; use 4-bit loading |
+| API key | Optional. Use only for comparison against OpenAI / Anthropic / etc. |
 
 Supported providers, set in `code/.env`:
 
-- `mock` — no key, no network call to a model
-- `openai`
-- `openrouter`
-- `groq`
-- `anthropic`
+- `huggingface` — local Hugging Face model (default for experiments)
+- `mock` — no GPU, scripted smoke path
+- `openai` / `openrouter` / `groq` / `anthropic` — optional API comparison
 - `local` — any OpenAI-compatible server (Ollama, LM Studio, vLLM)
+
+First baseline (S0 ReAct):
+
+```bash
+conda activate pde-agents
+pip install -r code/requirements-hf.txt
+# Prefer an A100 on the shared host (GPUs 3–6). Then HF_DEVICE=cuda:0 is that GPU.
+CUDA_VISIBLE_DEVICES=5 HF_HUB_OFFLINE=1 python code/scripts/run_react_baseline.py
+```
+
+Mock wiring without a GPU:
+
+```bash
+LLM_PROVIDER=mock python code/scripts/smoke_test.py
+cd code && LLM_PROVIDER=mock pytest -q
+```
+
 
 ## Download
 
@@ -180,5 +196,6 @@ code/                     runnable Planner–Distributor–Executor project
 - `research/literature/notes/base_models.md`
 - `research/literature/notes/benchmark_choice.md`
 - `research/experiments/base_model_proposal.md`
+- `research/experiments/s0_react_baseline.md`
 - `research/to_human/02_beginner_RQs_hypotheses_howto.md`
 - `research/to_human/03_environment_setup.md`

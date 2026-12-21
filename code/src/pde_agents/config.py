@@ -16,8 +16,9 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    llm_provider: str = "mock"
-    llm_model: str = "gpt-4o-mini"
+    # mock | huggingface | openai | openrouter | groq | anthropic | local
+    llm_provider: str = "huggingface"
+    llm_model: str = "mistralai/Mistral-7B-Instruct-v0.3"
     llm_base_url: str | None = None
     local_api_key: str | None = None
 
@@ -25,6 +26,15 @@ class Settings(BaseSettings):
     openrouter_api_key: str | None = None
     groq_api_key: str | None = None
     anthropic_api_key: str | None = None
+
+    # Hugging Face local inference
+    hf_device: str = "cuda:0"
+    hf_dtype: str = "float16"  # float16 | bfloat16 | float32 | auto
+    hf_load_in_4bit: bool = True
+    hf_load_in_8bit: bool = False
+    hf_trust_remote_code: bool = False
+    hf_max_new_tokens: int = 512
+    hf_cache_dir: str | None = None
 
     random_seed: int = 42
     max_tokens: int = 1024

@@ -1,0 +1,29 @@
+# S0 baseline: single-agent ReAct + local Hugging Face model
+experiment:
+  id: react_s0
+  system: S0
+  paper_base: "ReAct (Yao et al., 2023)"
+  description: "Single agent with full trajectory history"
+
+llm:
+  provider: huggingface
+  model: mistralai/Mistral-7B-Instruct-v0.3
+  temperature: 0.1
+  huggingface:
+    # Use CUDA_VISIBLE_DEVICES=<a100> so this cuda:0 is an Ampere GPU.
+    device: cuda:0
+    load_in_4bit: true
+    dtype: float16
+    max_new_tokens: 256
+
+
+# First wiring uses mini_tools. Switch to appworld after install.
+environment:
+  name: mini_tools          # mini_tools | appworld
+  appworld_split: dev
+  max_steps: 8
+
+run:
+  seed: 42
+  limit: 3                  # number of mini tasks, or AppWorld task cap
+  output_dir: ../research/data/runs/react_s0

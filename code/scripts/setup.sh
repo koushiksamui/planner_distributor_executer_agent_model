@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Initial environment setup for Linux institute workspace (Miniconda)
+# Initial environment setup for Linux/MacOS workspace (Miniconda)
 set -euo pipefail
 CODE_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REPO_ROOT="$(cd "$CODE_ROOT/.." && pwd)"
@@ -38,6 +38,12 @@ fi
 
 python "$CODE_ROOT/scripts/smoke_test.py"
 (cd "$CODE_ROOT" && pytest -q)
+
+echo
+echo "Optional: install local Hugging Face stack"
+echo "  pip install -r \"$CODE_ROOT/requirements-hf.txt\""
+echo "Then run S0 baseline:"
+echo "  python \"$CODE_ROOT/scripts/run_react_baseline.py\""
 
 echo
 echo "Setup complete."

@@ -1,0 +1,15 @@
+# Local Hugging Face inference for the experiment LLM.
+# Install into the pde-agents conda env after the base requirements.
+#
+#   pip install -r code/requirements-hf.txt
+#
+# Prefer a CUDA wheel that matches the machine. On this institute host (CUDA 12.x):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+
+torch>=2.2.0
+transformers>=4.44.0
+accelerate>=0.33.0
+bitsandbytes>=0.43.0
+safetensors>=0.4.0
+sentencepiece>=0.2.0
+protobuf>=4.25.0

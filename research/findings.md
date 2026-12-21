@@ -26,6 +26,8 @@ None yet (experiments not started). Literature synthesis is in `research/literat
 
 **Base-model check (2026-12-17):** S0 = ReAct (Yao et al., 2023); S1 = D-CIPHER-style Planner–Executor (Ushio et al., 2025); ReWOO (Xu et al., 2023) kept as the public ReAct vs Planner–Worker number companion. Checked reported results and the first experiment proposal: `research/literature/notes/base_models.md`, `research/experiments/base_model_proposal.md`. These are paper numbers, not our replications.
 
+**Baseline code (2026-12-18):** S0 ReAct runner lives in `code/src/pde_agents/baselines/react.py`. Local LLM provider is `LLM_PROVIDER=huggingface` (default model `mistralai/Mistral-7B-Instruct-v0.3`, 4-bit). First wiring env is `mini_tools`; AppWorld remains the target public benchmark once installed.
+
 ## Patterns and Insights
 
 - Systems that improve hierarchy often improve **decomposition** or **team formation**, not the **information interface** between planner output and executor input.

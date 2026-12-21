@@ -1,4 +1,4 @@
-"""Verify the initial environment without requiring a paid LLM key."""
+"""Verify the experiment environment: PDE units + S0 ReAct mock path."""
 
 from __future__ import annotations
 
@@ -13,23 +13,23 @@ if str(SRC) not in sys.path:
 
 def main() -> int:
     import numpy
-    import pandas
     import pydantic
-    import scipy
     import yaml
 
-    from pde_agents.allocation import allocate_capability_aware, allocate_hungarian
-    from pde_agents.config import load_settings, load_yaml_config
-    from pde_agents.pipeline import run_demo
+    from pde_agents.allocation import allocate_capability_aware
+    from pde_agents.baselines.react import ReActAgent
+    from pde_agents.config import Settings, load_settings, load_yaml_config
+    from pde_agents.envs.mini_tools import DEFAULT_MINI_TASKS, MiniToolEnvironment
+    from pde_agents.llm import LLMClient, LLMResponse
     from pde_agents.schemas import ExecutorProfile, Subtask
 
     print("Python:", sys.version.split()[0])
-    print("numpy / pandas / scipy / pydantic / yaml:", numpy.__version__, pandas.__version__, scipy.__version__, pydantic.__version__, yaml.__version__)
+    print("numpy / pydantic / yaml:", numpy.__version__, pydantic.__version__, yaml.__version__)
 
     settings = load_settings()
     cfg = load_yaml_config()
-    print("LLM provider:", settings.llm_provider)
-    print("Allocation / context:", cfg["distributor"]["allocation_policy"], "/", cfg["distributor"]["context_policy"])
+    print("LLM provider / model:", settings.llm_provider, "/", settings.llm_model)
+    print("HF device / 4bit:", settings.hf_device, "/", settings.hf_load_in_4bit)
 
     executors = [ExecutorProfile(**item) for item in cfg["architecture"]["executors"]]
     coding = Subtask(id="demo", description="write python tests", required_capabilities=["python", "tests"])
@@ -39,31 +39,41 @@ def main() -> int:
         print("FAIL: expected exec_code")
         return 1
 
-    mapping = allocate_hungarian(
-        [
-            Subtask(id="a", description="code", required_capabilities=["python"]),
-            Subtask(id="b", description="math", required_capabilities=["math"]),
-            Subtask(id="c", description="write", required_capabilities=["explain"]),
-        ],
-        executors,
-    )
-    print("Hungarian mapping:", mapping)
+    class ScriptedLLM(LLMClient):
+        def __init__(self):
+            super().__init__(Settings(llm_provider="mock"))
+            self.n = 0
 
-    results = run_demo()
-    print("Demo pipeline results:")
-    for r in results:
-        print(f"  {r.subtask_id} -> {r.executor_id} | success={r.success} | tokens_in={r.tokens_in}")
+        def complete(self, prompt: str, system: str = "You are a helpful agent."):
+            self.n += 1
+            if self.n == 1:
+                text = "Thought: compute product\nAction: calculator[17*19]"
+            else:
+                text = "Thought: submit\nAction: finish[323]"
+            return LLMResponse(text=text, provider="mock", model="scripted", tokens_in=8, tokens_out=4)
+
+    result = ReActAgent(ScriptedLLM(), max_steps=4).run(MiniToolEnvironment(), DEFAULT_MINI_TASKS[0])
+    print(
+        f"ReAct mock episode: success={result.success} steps={result.steps} "
+        f"answer={result.answer!r}"
+    )
+    if not result.success:
+        print("FAIL: ReAct mock episode did not succeed")
+        return 1
+
+    try:
+        import torch
+        import transformers
+
+        print("torch / transformers:", torch.__version__, transformers.__version__)
+        print("cuda available:", torch.cuda.is_available(), "device_count:", torch.cuda.device_count())
+    except ImportError:
+        print("NOTE: torch/transformers not installed yet. Run:")
+        print("  pip install -r code/requirements-hf.txt")
 
     env_path = ROOT / ".env"
-    if not env_path.exists():
-        print("NOTE: .env not found. Copy .env.example to .env when you add an API key.")
-    else:
-        print(".env present")
-
-    if settings.llm_provider == "mock":
-        print("OK: environment works in mock mode. Add an API key later to call a real model.")
-    else:
-        print("OK: environment loaded with a real provider setting. Run a tiny API ping next.")
+    print(".env present" if env_path.exists() else "NOTE: .env missing")
+    print("OK: S0 ReAct baseline environment wiring works (mock path).")
     return 0
 
 
