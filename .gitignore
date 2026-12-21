@@ -23,8 +23,10 @@ build/
 .ipynb_checkpoints/
 
 # Experiment outputs (keep folder, ignore bulky runs)
-research/data/raw/
-research/data/runs/
+code/data/raw/
+code/data/runs/
+# Temporary link to code/data
+research/data
 research/experiments/**/results/
 research/experiments/**/logs/
 *.log
@@ -42,6 +44,3 @@ huggingface/
 *.bin
 *.gguf
 *.safetensors
-
-# Local experiment dumps
-research/data/runs/

@@ -9,6 +9,13 @@ Updated 2026-12-14 after Connected Papers / Citation Tree novelty check (HALO + 
 
 ## Tier A — Highest differentiation risk (must position against in every paper draft)
 
+### AOrchestra (Ruan et al., ICML 2026) — arXiv:2602.03786 — CLOSEST COMPETITOR (added 2026-12-21)
+
+- **Core:** Each sub-agent is a tuple (Instruction, Context, Tools, Model). The orchestrator curates context and picks tools and model per subtask. Code: https://github.com/FoundationAgents/AOrchestra
+- **Evidence:** Context ablation on 50 GAIA tasks, average: curated 96, no context 86, full context 84.
+- **Consequence:** "Nobody jointly selects executor and context package" is no longer a safe claim. The novelty rule and positioning sentence in this file predate this finding.
+- **Gap vs us:** Context is free text from the same LLM that plans; no item-level record; sub-agent model held fixed in the context ablation, so executor-context interaction is not tested there.
+
 ### BMAR — Budgeted Multi-Agent Routing (Yang et al., 2025)
 
 - **Venue / ID:** ECCST 2025; DOI `10.1109/ECCST68196.2025.11441200`; S2 `774b50f401ceb25613f4e8ff9dbc0d1feca235a3`
@@ -47,7 +54,7 @@ Updated 2026-12-14 after Connected Papers / Citation Tree novelty check (HALO + 
 
 ## Tier B — Hierarchical / Planner–Executor stack (must cite; lower direct overlap)
 
-### HALO (Hou / Fang et al., 2025) — arXiv:2505.13516
+### HALO (Hou et al., 2025) — arXiv:2505.13516
 
 - **Stack:** prompt refine → high-level planner → mid-level role-design → low-level inference; MCTS for workflow search.
 - **Strength:** Clean hierarchical separation; strong empirical gains on HumanEval/MMLU/MATH.
@@ -61,7 +68,7 @@ Updated 2026-12-14 after Connected Papers / Citation Tree novelty check (HALO + 
 - **Distributor angle:** Best prior for adaptive WHO.
 - **Gap:** Does not optimize the content of the context package sent to the chosen executor.
 
-### D-CIPHER (Ushio et al., 2025) — arXiv:2502.10931
+### D-CIPHER (Udeshi et al., 2025) — arXiv:2502.10931
 
 - **Core:** Planner + heterogeneous Executors (+ Auto-prompter); Delegate creates fresh executor histories; summaries return to Planner.
 - **Distributor angle:** Shows value of isolating executor context for focus.
@@ -79,7 +86,7 @@ Updated 2026-12-14 after Connected Papers / Citation Tree novelty check (HALO + 
 - **Distributor angle:** Strong online orchestration prior; progress as routing signal.
 - **Gap:** Selects which LLM runs a step; not which information that agent should see.
 
-### Guo et al. open problems (2024) — arXiv:2402.03578
+### Han et al. open problems (2024) — arXiv:2402.03578
 
 - **Core:** Challenges in global planning and multi-agent context alignment.
 - **Use as:** Conceptual warrant — aligning overall / peer / local contexts with decomposed tasks remains unresolved.

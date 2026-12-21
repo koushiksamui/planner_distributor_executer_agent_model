@@ -143,7 +143,7 @@ Surveys and system papers repeatedly note that agents must align:
 2. local subtask context,  
 3. peer/agent-provided context  
 
-(Guo et al., *LLM Multi-Agent Systems: Challenges and Open Problems*, 2024).
+(Han et al., *LLM Multi-Agent Systems: Challenges and Open Problems*, 2024).
 
 In deployed systems, practical responses are:
 
@@ -163,12 +163,12 @@ Context engineering notes for code assistants (2025) discuss tooling workflows, 
 | Survey | Year | Useful framing | Open problems relevant here |
 |--------|------|----------------|-----------------------------|
 | Guo et al., *LLM-based Multi-Agents: Survey* | 2024 | Planning, memory, profiling, communication, capabilities | Coordination and evaluation gaps |
-| Guo et al., *Challenges and Open Problems* | 2024 | Global planning + single-agent decomposition under multi-agent context | **Context alignment unresolved** |
+| Han et al., *Challenges and Open Problems* | 2024 | Global planning + single-agent decomposition under multi-agent context | **Context alignment unresolved** |
 | Tran et al., *Collaboration Mechanisms* | 2025 | Actors, types, structures, strategies | Need better adaptive strategies beyond static roles |
 | Communication-centric survey (*Beyond Self-Talk*) | 2025–26 | System-level vs internal communication | Efficiency, scalability, benchmarking |
 | Agent interoperability protocols (MCP/ACP/A2A/ANP) | 2025 | Capability discovery and invocation | Specs exist; intelligent provisioning still open |
 
-**Key quote-level finding (paraphrased from Guo et al. 2024 open problems):**  
+**Key quote-level finding (paraphrased from Han et al. 2024 open problems):**  
 Aligning layered contexts with decomposed tasks during multi-agent reasoning remains unresolved. External context can be incorporated, but principled alignment of overall / peer / local contexts is still an open challenge.
 
 This is direct motivation for a **context-aware Distributor**.
@@ -231,9 +231,9 @@ This is direct motivation for a **context-aware Distributor**.
 6. **Symphony-Coord** — adaptive executor routing.  
 7. **D-CIPHER** — planner–executor with deliberate context isolation.  
 8. **ProgRouter / RouteLLM** — strong routing under budgets, but model-centric.  
-9. **Guo et al. open problems** — conceptual warrant for context alignment work.
+9. **Han et al. open problems** — conceptual warrant for context alignment work.
 
-Detailed differentiation notes: `research/literature/notes/closest_priors.md`.
+Detailed differentiation notes: `research/literature/closest_priors.md`.
 
 ---
 
@@ -263,14 +263,14 @@ If needed later, the title can be sharpened to emphasize distribution/context, e
 5. Wu et al., 2023. AutoGen. arXiv:2308.08155  
 6. Chen et al., 2023. AgentVerse. arXiv:2308.10848  
 7. Liu et al., 2023. DyLAN. arXiv:2310.02170  
-8. Guo et al., 2024. LLM Multi-Agent Systems: Challenges and Open Problems. arXiv:2402.03578  
+8. Han et al., 2024. LLM Multi-Agent Systems: Challenges and Open Problems. arXiv:2402.03578  
 9. Guo et al., 2024. LLM-based Multi-Agents: A Survey. arXiv:2402.01680  
 10. Ong et al., 2024. RouteLLM. arXiv:2406.18665  
 11. Zhu et al., 2024. ReDel. arXiv:2408.02248  
 12. Wang et al., 2024. MegaAgent. arXiv:2408.09955  
 13. Tran et al., 2025. Multi-Agent Collaboration Mechanisms. arXiv:2501.06322  
-14. Ushio et al., 2025. D-CIPHER. arXiv:2502.10931  
-15. Fang / Hou et al., 2025. HALO. arXiv:2505.13516  
+14. Udeshi et al., 2025. D-CIPHER. arXiv:2502.10931  
+15. Hou et al., 2025. HALO. arXiv:2505.13516  
 16. InfiAgent, 2025. arXiv:2509.22502  
 17. Yang et al., 2025. BMAR (Budgeted Multi-Agent Routing). DOI:10.1109/ECCST68196.2025.11441200  
 18. Symphony-Coord, 2026. arXiv:2602.00966  
@@ -279,5 +279,5 @@ If needed later, the title can be sharpened to emphasize distribution/context, e
 21. Wang et al., 2026. Competence-Aware Orchestration. arXiv:2610.13144  
 22. Sun et al., 2026. CB-Orchestrator (contextual-bandit workflow optimization).  
 
-Raw search dumps: `research/literature/arxiv_search_raw.json`, `research/literature/key_papers_meta.json`.  
-Must-cite differentiation notes: `research/literature/notes/closest_priors.md`.
+Raw search dumps: `research/archive/arxiv_search_raw.json`, `research/archive/key_papers_meta.json`.  
+Must-cite differentiation notes: `research/literature/closest_priors.md`.
