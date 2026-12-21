@@ -2,13 +2,10 @@
 """Run the S0 ReAct baseline (first experiment baseline).
 
 Examples:
-  # Mock wiring (no GPU / no HF download)
-  LLM_PROVIDER=mock python code/scripts/run_react_baseline.py
-
   # Local Hugging Face model on mini_tools
   python code/scripts/run_react_baseline.py --config code/configs/react_baseline.yaml
 
-  # Smoke with the tiny cached Qwen model
+  # Quick check with the tiny cached Qwen model
   LLM_MODEL=Qwen/Qwen2.5-0.5B-Instruct HF_LOAD_IN_4BIT=false HF_DEVICE=cuda:0 \\
     python code/scripts/run_react_baseline.py --limit 1
 """

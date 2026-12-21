@@ -6,10 +6,10 @@ You asked to set up the initial environment. This is the checklist.
 
 1. A private Miniconda environment for this project (`pde-agents`) so packages do not collide with other work.
 2. Libraries for LLM calls, tables, plots, and the Hungarian assignment oracle.
-3. A mock LLM so you can run the pipeline before paying for API calls.
+3. A local Hugging Face model (`code/requirements-hf.txt`), so no paid API is needed.
 4. A starter Planner → Distributor → Executor skeleton.
 
-Your GPU is optional at this stage. API models or a later local model are both fine.
+A GPU is needed for the default local model. API models are an optional alternative.
 
 ## Institute Linux copy
 
@@ -24,7 +24,7 @@ On that machine:
 ```bash
 cd ~/Planner_Distributer_Executer_Agents
 conda activate pde-agents
-python code/scripts/smoke_test.py
+(cd code && pytest -q)
 ```
 
 ## Commands
@@ -44,12 +44,12 @@ Then activate:
 
 ```powershell
 conda activate pde-agents
-python code\scripts\smoke_test.py
+cd code
+pytest -q
 ```
 
 ## What success looks like
 
-- Smoke test prints `OK: environment works in mock mode`
 - `pytest -q` passes
 - `code/.env` exists and is gitignored
 
@@ -58,7 +58,7 @@ python code\scripts\smoke_test.py
 - Which LLM provider/key you will use
 - First evaluation domain (coding is the easiest to score)
 
-Until you add a key, leave `LLM_PROVIDER=mock`.
+The default is `LLM_PROVIDER=huggingface`, which needs no key.
 
 ## Do not do yet
 

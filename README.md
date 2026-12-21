@@ -19,7 +19,7 @@ A user goal enters the Planner. The Planner asks the LLM to decompose that goal 
 ```mermaid
 flowchart TD
     goal["User goal"] --> planner["Planner"]
-    llm["LLM<br/>mock, API, or local server"] --> planner
+    llm["LLM<br/>Hugging Face, API, or local server"] --> planner
     llm --> executor["Selected Executor"]
     planner -->|"subtasks<br/>id, capabilities, dependencies"| distributor["Distributor"]
     profiles["Executor profiles<br/>e.g., coding, reasoning, writing"] --> distributor
@@ -46,8 +46,6 @@ The starter configuration uses `capability_aware` and `task_only`. The three exe
 
 A context package can carry a goal slice, the subtask text, outputs from dependency subtasks, constraints, and short memory slices. Each finished subtask is appended to the history so the next Distributor decision can see it.
 
-The first run uses a mock LLM, so the pipeline and tests work before any API key is added.
-
 ## Specifications
 
 | Requirement | Detail |
@@ -64,7 +62,6 @@ The first run uses a mock LLM, so the pipeline and tests work before any API key
 Supported providers, set in `code/.env`:
 
 - `huggingface` — local Hugging Face model (default for experiments)
-- `mock` — no GPU, scripted smoke path
 - `openai` / `openrouter` / `groq` / `anthropic` — optional API comparison
 - `local` — any OpenAI-compatible server (Ollama, LM Studio, vLLM)
 
@@ -77,11 +74,10 @@ pip install -r code/requirements-hf.txt
 CUDA_VISIBLE_DEVICES=5 HF_HUB_OFFLINE=1 python code/scripts/run_react_baseline.py
 ```
 
-Mock wiring without a GPU:
+Unit tests (no GPU needed):
 
 ```bash
-LLM_PROVIDER=mock python code/scripts/smoke_test.py
-cd code && LLM_PROVIDER=mock pytest -q
+cd code && pytest -q
 ```
 
 
@@ -108,7 +104,7 @@ Windows PowerShell:
 .\code\scripts\setup.ps1
 ```
 
-The script creates a Miniconda environment named `pde-agents`, installs `code/requirements.txt`, copies `code/.env.example` to `code/.env` when that file is missing, and runs the smoke test plus `pytest`.
+The script creates a Miniconda environment named `pde-agents`, installs `code/requirements.txt`, copies `code/.env.example` to `code/.env` when that file is missing, and runs `pytest`.
 
 You can do the same steps yourself:
 
@@ -116,7 +112,6 @@ You can do the same steps yourself:
 conda env create -f code/environment.yml
 conda activate pde-agents
 cp code/.env.example code/.env
-python code/scripts/smoke_test.py
 cd code
 pytest -q
 ```
@@ -127,20 +122,19 @@ Later sessions only need:
 
 ```bash
 conda activate pde-agents
-python code/scripts/smoke_test.py
 ```
 
-A successful smoke test prints `OK: environment works in mock mode`. `pytest -q` should report the Distributor unit tests as passed.
+`pytest -q` should report all unit tests as passed.
 
 ## Configure a model
 
 Edit `code/.env`. Keep that file private. It is listed in `.gitignore`.
 
-Mock mode, the default:
+Local Hugging Face model, the default:
 
 ```env
-LLM_PROVIDER=mock
-LLM_MODEL=gpt-4o-mini
+LLM_PROVIDER=huggingface
+LLM_MODEL=mistralai/Mistral-7B-Instruct-v0.3
 ```
 
 An API provider, for example OpenRouter:
@@ -180,8 +174,8 @@ research/                 notes, literature, and experiment records
 code/                     runnable Planner–Distributor–Executor project
   configs/                experiment defaults
   src/pde_agents/         Planner, Distributor, Executors, allocation and context policies
-  scripts/                setup and smoke test
-  tests/                  unit tests for Distributor decisions
+  scripts/                setup and the S0 baseline runner
+  tests/                  unit tests for the Distributor and ReAct parsing
   requirements.txt        Python packages
   environment.yml         Miniconda environment (name: pde-agents, Python 3.12)
   pyproject.toml          pytest paths

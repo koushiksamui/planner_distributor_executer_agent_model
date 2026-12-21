@@ -8,7 +8,7 @@ class Planner:
     """Decomposes a user goal into subtasks.
 
     First version is a deterministic stub so environment setup does not depend
-    on a paid API. Replace `decompose` with an LLM planner after the smoke test.
+    on a paid API. Replace `decompose` with an LLM planner for S1.
     """
 
     def __init__(self, llm: LLMClient | None = None):

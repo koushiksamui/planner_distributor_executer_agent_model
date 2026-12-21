@@ -24,14 +24,14 @@ $EnvFile = Join-Path $CodeRoot ".env"
 $EnvExample = Join-Path $CodeRoot ".env.example"
 if (-not (Test-Path $EnvFile)) {
     Copy-Item $EnvExample $EnvFile
-    Write-Host "Created code/.env from code/.env.example (still using mock LLM until you add a key)."
+    Write-Host "Created code/.env from code/.env.example."
 }
 
-Write-Host "Running smoke test..."
-conda run -n $EnvName python (Join-Path $CodeRoot "scripts\smoke_test.py")
+Write-Host "Running unit tests..."
 conda run -n $EnvName --cwd $CodeRoot python -m pytest -q
 
 Write-Host ""
 Write-Host "Setup complete."
 Write-Host "Activate later with:  conda activate $EnvName"
-Write-Host "Then run:             python code\scripts\smoke_test.py"
+Write-Host "Install HF stack:     pip install -r code\requirements-hf.txt"
+Write-Host "Then run:             python code\scripts\run_react_baseline.py"

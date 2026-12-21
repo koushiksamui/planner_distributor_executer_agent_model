@@ -33,14 +33,13 @@ fi
 
 if [ ! -f "$CODE_ROOT/.env" ]; then
   cp "$CODE_ROOT/.env.example" "$CODE_ROOT/.env"
-  echo "Created code/.env from code/.env.example (mock LLM until you add a key)."
+  echo "Created code/.env from code/.env.example."
 fi
 
-python "$CODE_ROOT/scripts/smoke_test.py"
 (cd "$CODE_ROOT" && pytest -q)
 
 echo
-echo "Optional: install local Hugging Face stack"
+echo "Next: install the local Hugging Face stack"
 echo "  pip install -r \"$CODE_ROOT/requirements-hf.txt\""
 echo "Then run S0 baseline:"
 echo "  python \"$CODE_ROOT/scripts/run_react_baseline.py\""
@@ -48,4 +47,3 @@ echo "  python \"$CODE_ROOT/scripts/run_react_baseline.py\""
 echo
 echo "Setup complete."
 echo "Activate later with: conda activate $ENV_NAME"
-echo "Then run: python code/scripts/smoke_test.py"

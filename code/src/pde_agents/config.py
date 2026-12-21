@@ -16,7 +16,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # mock | huggingface | openai | openrouter | groq | anthropic | local
+    # huggingface | openai | openrouter | groq | anthropic | local
     llm_provider: str = "huggingface"
     llm_model: str = "mistralai/Mistral-7B-Instruct-v0.3"
     llm_base_url: str | None = None

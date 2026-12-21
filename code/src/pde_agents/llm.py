@@ -1,4 +1,4 @@
-"""LLM client: mock, Hugging Face local, and optional API providers."""
+"""LLM client: Hugging Face local and optional API providers."""
 
 from __future__ import annotations
 
@@ -27,8 +27,6 @@ class LLMClient:
 
     def complete(self, prompt: str, system: str = "You are a helpful agent.") -> LLMResponse:
         provider = self.settings.llm_provider.lower()
-        if provider == "mock":
-            return self._mock(prompt)
         if provider in {"huggingface", "hf"}:
             return self._huggingface(prompt, system)
         if provider in {"openai", "openrouter", "groq", "local"}:
@@ -36,16 +34,6 @@ class LLMClient:
         if provider == "anthropic":
             return self._anthropic(prompt, system)
         raise ValueError(f"Unknown LLM_PROVIDER: {provider}")
-
-    def _mock(self, prompt: str) -> LLMResponse:
-        text = f"[mock] received {len(prompt)} chars. This is a setup stub, not a real model."
-        return LLMResponse(
-            text=text,
-            provider="mock",
-            model="mock",
-            tokens_in=max(1, len(prompt) // 4),
-            tokens_out=max(1, len(text) // 4),
-        )
 
     def _huggingface(self, prompt: str, system: str) -> LLMResponse:
         import torch
