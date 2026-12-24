@@ -4,6 +4,19 @@ Reference for TODO Step 7. Run the commands yourself, one at a time, and look up
 
 AppWorld and vLLM each need their own conda environment because their packages conflict.
 
+**Checked on 2026-12-24:** the `appworld` and `vllm` environments and the large model are already installed. The AppWorld task data was not found. So do not create the environments again. In part 1, do only this from the project folder, then start the server:
+
+```bash
+conda activate appworld
+export APPWORLD_ROOT="$PWD/code/data/raw/appworld"
+mkdir -p "$APPWORLD_ROOT"
+cd "$APPWORLD_ROOT"
+appworld download data
+appworld verify tasks --num-processes 8
+```
+
+The rest of part 1 is for a new machine, or if `verify` fails.
+
 ## 1. AppWorld (`appworld`, Linux host)
 
 Packages are pinned to 2026-09-04 because newer FastAPI, SQLAlchemy and Pydantic break this AppWorld version.

@@ -1,7 +1,15 @@
 # Research Plan: from approved RQs to the proposed architecture
 
-**Date:** 2026-12-21
+**Date:** 2026-12-21, updated 2026-12-24
 **Status:** revised RQ wording approved 2026-12-21 (Gate 1 passed). No experiment in this plan has been run yet. This is a detailed draft; `TODO.md` is the plan I follow.
+
+**Proposed on 2026-12-24, not yet approved.** Confirm these with the supervisor:
+
+1. Base system is AppWorld's PlanExec instead of D-CIPHER (Steps 2 and 5).
+2. New baseline B5: the planner also does the Distributor's job (Step 5).
+3. Executors are app specialists with separate Python sessions (Step 4).
+4. Results for multi-app tasks are reported separately (Step 3).
+5. RQ2 gains one comparison (Step 1).
 
 Order of work: fix RQs → cite papers → fix benchmark → run cited baselines → test whether the problem exists → build our Distributor → compare → write.
 Each step has a **gate**. Do not start the next step until the gate passes.
@@ -34,20 +42,26 @@ That last point is our strongest opening.
 
 **Gate 1: passed 2026-12-21.** The author approved the wording.
 
+**Update 2026-12-24.** DeOrch (Wu & Lu, 2026, arXiv:2610.07556) already separates planning from worker selection. So "we add a separate Distributor" is not enough as a contribution. Proposed addition to RQ2, waiting for approval: *(d) a planner that chooses the executor and context itself, in the same prompt.* Without (d), a reviewer can say the planner could do the Distributor's job.
+
 ---
 
 ## Step 2. Papers to cite, and what each is for
 
-"Checked" means read or confirmed on arXiv on 2026-12-21. Other papers in `closest_priors.md` keep their earlier notes and were not re-read.
+"Checked" means read or confirmed on arXiv on 2026-12-21. "Partly read" means the abstract and selected sections, on 2026-12-24. Other papers in `closest_priors.md` keep their earlier notes and were not re-read.
 
 | Use | Paper | Role |
 |-----|-------|------|
-| Run | ReAct, Yao et al. 2023, 2210.03629 | S0 single-agent baseline |
-| Run | AppWorld, Trivedi et al. 2024, 2407.18901 (checked) | Benchmark; also reports ReAct and PlanExec |
-| Run (pattern) | D-CIPHER, Udeshi et al. 2025, 2502.10931 | S1: planner delegates task text to a fresh executor |
+| Run | ReAct, Yao et al. 2023, 2210.03629 | B0, single-agent baseline |
+| Run | AppWorld, Trivedi et al. 2024, 2407.18901 (checked) | Benchmark, **and the base system PlanExec** (Appendix E.3, code released) |
+| Cite as evidence | PEVR, Rainone et al. 2026, 2605.30102 (partly read) | A strong planner helps a weaker executor on AppWorld |
+| Cite (pattern) | D-CIPHER, Udeshi et al. 2025, 2502.10931 | Planner delegates task text to a fresh executor. Same idea as B1 |
 | Run (port) | **AOrchestra**, Ruan et al. 2026, 2602.03786 (checked) | Strongest direct competitor |
 | Compare as ablation | Semantic Context Handoff, Zheng et al. 2026, 2611.24357 (abstract) | Compact state plus evidence fetched on demand |
 | Compare as ablation | CADMAS-CTX, Qiao 2026, 2604.17950 (abstract) | WHO routing by past success per context bucket |
+| **Position against, high risk** | DeOrch, Wu & Lu 2026, 2610.07556 (partly read) | Already has a separate module that picks workers |
+| **Position against, same benchmark** | Routed Graph Handoff, Banerjee & Chadha 2026, 2608.25277 (partly read) | Picks the handoff format on AppWorld |
+| Cite for the setup | MAST, Cemri et al. 2025, 2503.13657 (partly read) | Built AppWorld agents that each handle one app |
 | Position against | Uno-Orchestra, Cui et al. 2026, 2605.05007 (abstract) | Learns decomposition and (model, primitive) routing together |
 | Position against | BMAR, GRADE, Symphony-Coord, HALO, Competence-Aware Orchestration | See `closest_priors.md` |
 | **Evidence against us** | What Do Additional Agents Buy?, Ruiz Luyten et al. 2026, 2612.28759 (abstract) | On the newest models tested, a single agent matched or beat every multi-agent system. Multi-agent won only on older or weaker models |
@@ -56,7 +70,7 @@ That last point is our strongest opening.
 
 The two "against us" papers must be cited and answered. They are why every comparison below includes a single agent, a second benchmark, and hypotheses fixed before the test run.
 
-**Gate 2:** read AOrchestra and the two "against us" papers in full. Add them to `closest_priors.md`.
+**Gate 2:** read AOrchestra, DeOrch, Routed Graph Handoff and the two "against us" papers in full. Check the claims table in `closest_priors.md` against them.
 
 ---
 
@@ -99,7 +113,9 @@ Split sizes in the installed data (version 0.2.0): `train` 90, `dev` 57, `test_n
 
 `dev` is for building only and cannot prove RQ2. The final table needs **both test sets**. AppWorld tasks come in related groups (scenarios), so real power is somewhat lower; use a bootstrap clustered by scenario.
 
-**Gate 3: passed 2026-12-21.** AppWorld 0.2.0.dev0 (commit `42b5bcf3`) installed; `appworld verify tasks` passes 147/147; split sizes above.
+**Multi-app tasks (proposed 2026-12-24).** AppWorld tasks use only 1.5 apps on average in train, dev and test_normal, and 2.0 in test_challenge. A one-app task gives a Distributor little to do. So report two results: all tasks, and tasks that need two or more apps. A smaller group also means less statistical power than the table above shows. Count the multi-app tasks in `train` and `dev` first. Reasons and rules: `literature/benchmark_choice.md`.
+
+**Gate 3: passed 2026-12-21, must be repeated.** AppWorld 0.2.0.dev0 (commit `42b5bcf3`) was installed and `appworld verify tasks` passed 147/147. On 2026-12-24 the program was still installed, but the task data was not found and `code/` was empty. Download the data and verify again.
 
 ---
 
@@ -116,7 +132,14 @@ Serve them with vLLM. The two sizes also give a real WHO choice.
 
 **Environments.** Three conda environments: `appworld` (benchmark), `vllm` (models), `pde-agents` (our code, talking to both over HTTP). The PyPI AppWorld needs `pydantic<2`; the current source accepts Pydantic 2 but breaks above 2.12, so it still needs its own environment. Manual setup commands: `research/guides/environment_setup.md`.
 
-**Executor pool:** {small, large model} × {finder: reads and looks up APIs, operator: changes state}. Four executors.
+**Executor pool (proposed change 2026-12-24).** Before: {small, large model} × {finder, operator}. Now: {small, large model} × {app group}.
+
+- Each executor sees the API documents of its own apps only.
+- Each executor has its **own Python session**. In the original PlanExec all steps share one session, so information passes between steps without anyone choosing it.
+- Two model sizes per group are needed. With one executor per app, choosing WHO is just a lookup.
+- **To decide:** how to group the apps (amazon, file_system, gmail, phone, simple_note, splitwise, spotify, todoist, venmo). Decide from the app descriptions, not from test tasks.
+
+**Installed on 2026-12-24:** the three environments and the large model. **Missing:** the AppWorld data and the small model.
 
 **Gate 4:** single-agent ReAct with the large model scores above 15% and below 85% on `dev`. Outside that range, change the model.
 
@@ -126,13 +149,26 @@ Serve them with vLLM. The two sizes also give a real WHO choice.
 
 Same model, tools and step limit for all. Record success, tokens per role, executor context tokens, calls and time.
 
-| ID | System | Context the executor sees | Source |
-|----|--------|---------------------------|--------|
-| B0 | Single ReAct agent | Full history | AppWorld's official agent, then our version |
-| B1 | Planner → Executor | Task text only | D-CIPHER pattern |
-| B2 | Planner → Executor | Everything | Full-dump control |
-| B3 | Planner → Executor | LLM summary | Common practice |
-| B4 | AOrchestra port | Written by orchestrator, which also picks the model | Their `delegate` design on AppWorld |
+| ID | System | Who picks the executor | Context the executor sees |
+|----|--------|------------------------|---------------------------|
+| P0 | PlanExec, unchanged | Nobody; one executor | Step text + last 500 characters of each earlier step |
+| **B0** | Single ReAct agent, all apps | Nobody | Full history |
+| **B1** | Planner → Executors | Fixed rule: app name → app group, large model | Task text only |
+| B2 | Planner → Executors | Same rule | Everything |
+| B3 | Planner → Executors | Same rule | LLM summary |
+| B4 | AOrchestra port | Orchestrator | Written by the orchestrator |
+| **B5** | Planner also assigns, in one prompt | Planner | Chosen by the planner from the same items as CoDist |
+| **CoDist** | Planner → Distributor → Executors (Step 7) | Distributor | Chosen by the Distributor |
+
+**Bold = the smallest table that answers the question.** B2 and B3 are cheap to add. B4 is the strongest competitor, so reviewers will probably ask for it.
+
+**The key test is B5 against CoDist.** To keep it fair:
+
+- Same model, same executor pool, and the same list of items to choose from.
+- Save the plans from B5, remove its choices, and give the same plans to CoDist. Then only *who makes the choice* differs.
+- Count the Distributor's own tokens.
+
+P0 is a reference to check our PlanExec setup. It uses a shared Python session, so do not compare it directly with B1–B5.
 
 Order: 5 `train` tasks to debug → all of `dev` → stop. Test sets stay closed until Step 8.
 
@@ -144,12 +180,12 @@ These are same-model comparisons, not reproductions of published scores, because
 
 ## Step 6. Check that the problem exists (do this before building)
 
-Save the plans from B1–B4 and **replay the same plans** while changing only executor and context.
+Save the plans from B1–B5 and **replay the same plans** while changing only executor and context.
 
 1. **Context matters?** Compare B1, B2 and B3 on identical plans. Label failures: missing context, distracting context, wrong executor, bad plan, tool error.
 2. **Executor matters?** Measure each executor's success per subtask type.
-3. **Do they interact?** On about 30 `train` tasks, try all 4 executors × 4 context levels. Fit success ~ executor × context.
-4. **Oracle.** The best cell per task estimates the most any Distributor could gain. Repeat runs with new seeds, because picking the best of 16 noisy cells looks better than it is.
+3. **Do they interact?** On about 30 `train` tasks, try both model sizes in the right app group × 4 context levels. Fit success ~ executor × context.
+4. **Oracle.** The best cell per task estimates the most any Distributor could gain. Repeat runs with new seeds, because picking the best of 8 noisy cells looks better than it is.
 
 **Gate 6, the main go / no-go decision:**
 
@@ -192,7 +228,7 @@ The executor also sees a one-line list of omitted items and may request one. Sem
 
 **What we claim as new:** executor-dependent context selection at item level, tested with the plan held fixed. Not hierarchy, routing, or context curation in general.
 
-**Gate 7:** on `dev`, CoDist beats the best of B1–B4 on success, or matches it with at least 25% fewer total tokens, *including the Distributor's own tokens*.
+**Gate 7:** on `dev`, CoDist beats the best of B0–B5 on success, or matches it with at least 25% fewer total tokens, *including the Distributor's own tokens*.
 
 ---
 
@@ -202,7 +238,7 @@ Write down hypotheses, metrics and analysis code, and commit them **before** ope
 
 | Exp | Compare | Answers |
 |-----|---------|---------|
-| E1 | B0–B4 vs CoDist, both AppWorld test sets | RQ2 |
+| E1 | B0–B5 vs CoDist, both AppWorld test sets, all tasks and multi-app tasks | RQ2. Main comparison: B5 vs CoDist |
 | E2 | Joint vs WHO only vs WHAT only vs both chosen independently | RQ2: is "joint" needed? |
 | E3 | Remove one item type or signal at a time; swap packages between executors (`dev`) | RQ3 |
 | E4 | After failure: retry / re-route / re-package / both / diagnosed repair | RQ4 |
@@ -220,7 +256,7 @@ Write down hypotheses, metrics and analysis code, and commit them **before** ope
 
 ## Step 9. Write the paper
 
-Problem → AOrchestra and the gap → coupling evidence (Step 6) → CoDist → E1–E6 → when *not* to use a Distributor.
+Problem → AOrchestra, DeOrch and the gap → coupling evidence (Step 6) → CoDist → E1–E6 → when *not* to use a Distributor.
 Suggested title: *Does the Right Context Depend on the Agent? Coupled Executor and Context Selection in Hierarchical LLM Systems*. Keep "Adaptive" only if E4 works.
 
 ---
