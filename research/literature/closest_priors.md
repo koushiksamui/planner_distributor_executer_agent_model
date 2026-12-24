@@ -1,9 +1,21 @@
 # Closest Prior Notes (Distributor Lens)
 
 Must-cite priors for positioning the joint **WHO+WHAT** Distributor.  
-Updated 2026-12-14 after Connected Papers / Citation Tree novelty check (HALO + BMAR graphs).
+Updated 2026-12-24 with DeOrch, Routed Graph Handoff and the AppWorld multi-agent setup from MAST.  
+Earlier update 2026-12-14 after Connected Papers / Citation Tree novelty check (HALO + BMAR graphs).
 
-**Novelty rule:** Do not claim novelty for hierarchy, routing, or communication efficiency alone. Claim novelty for a first-class Distributor that jointly selects an executor **and** constructs a minimal-sufficient **context package**, with Planner/Executor held fixed in ablations.
+**Novelty rule (revised 2026-12-24):**
+
+| Claim | Safe? | Why |
+|---|---|---|
+| Planner + Executors | No | PlanExec, D-CIPHER, PEVR |
+| A separate module that picks the executor | No | DeOrch |
+| Choosing executor and context for each subtask | No | AOrchestra |
+| Choosing the handoff format on AppWorld | No | Routed Graph Handoff |
+| The best context **depends on** which executor gets it, tested item by item with the plan fixed | Possibly open | Found in none of the papers read so far |
+| A separate Distributor against a planner that makes the same choices | Possibly open | Not found so far; check AOrchestra and DeOrch in full |
+
+"Possibly open" means no such test was found, not that none exists.
 
 ---
 
@@ -15,6 +27,20 @@ Updated 2026-12-14 after Connected Papers / Citation Tree novelty check (HALO + 
 - **Evidence:** Context ablation on 50 GAIA tasks, average: curated 96, no context 86, full context 84.
 - **Consequence:** "Nobody jointly selects executor and context package" is no longer a safe claim. The novelty rule and positioning sentence in this file predate this finding.
 - **Gap vs us:** Context is free text from the same LLM that plans; no item-level record; sub-agent model held fixed in the context ablation, so executor-context interaction is not tested there.
+
+### DeOrch (Wu & Lu, 2026) — arXiv:2610.07556 — added 2026-12-24
+
+- **Core:** separates planning from worker selection. The planner writes a dependency graph without seeing the workers. A separate matcher then picks workers for each subtask, using their past behaviour on test questions and a bandit that learns online.
+- **Evidence:** the abstract reports better results than earlier learned orchestrators, with fewer worker calls. Tasks include MuSiQue, TravelPlanner, LiveCodeBench and GAIA. Not AppWorld. Six worker models, about 4B to 14B.
+- **Consequence:** "a separate module between Planner and Executors" is **not new**. The matcher is already a Distributor for WHO.
+- **Gap vs us:** in the parts read, the matcher picks workers but not what information each worker sees. **Read the full paper to confirm this.**
+
+### Routed Graph Handoff (Banerjee & Chadha, 2026) — arXiv:2608.25277 — added 2026-12-24
+
+- **Core:** a small LLM router picks the format of each handoff: plain text or a typed dependency graph.
+- **Evidence on AppWorld:** text 51.7%, graph 37.1%, router 51.7%, best format per task 60.3%. So the router matched plain text but did not beat it.
+- **Consequence:** the closest prior on our benchmark. It shows that how work is handed over matters on AppWorld.
+- **Gap vs us:** it chooses the *format*, not which items to include or which executor to use.
 
 ### BMAR — Budgeted Multi-Agent Routing (Yang et al., 2025)
 
@@ -68,6 +94,22 @@ Updated 2026-12-14 after Connected Papers / Citation Tree novelty check (HALO + 
 - **Distributor angle:** Best prior for adaptive WHO.
 - **Gap:** Does not optimize the content of the context package sent to the chosen executor.
 
+### PlanExec in AppWorld (Trivedi et al., 2024) — arXiv:2407.18901 — our base system
+
+- **Core:** one plan, then one executor for every step. Details in `base_models.md`, section 0.
+- **Gap:** no choice of executor and no choice of context.
+
+### PEVR (Rainone et al., 2026) — arXiv:2605.30102
+
+- **Core:** strong planner and verifier with one weaker executor, tested on AppWorld.
+- **Gap:** one executor per run, and no item-level context choice.
+
+### MAST (Cemri et al., 2025) — arXiv:2503.13657
+
+- **Core:** a study of why multi-agent systems fail. One of its test systems is AppWorld with one agent per app and a supervisor.
+- **Distributor angle:** precedent for app-specialist executors. The supervisor holds the user's details and logins, and the app agents must ask for them.
+- **Gap:** it studies failures; it does not propose a distribution method.
+
 ### D-CIPHER (Udeshi et al., 2025) — arXiv:2502.10931
 
 - **Core:** Planner + heterogeneous Executors (+ Auto-prompter); Delegate creates fresh executor histories; summaries return to Planner.
@@ -110,6 +152,12 @@ Seen in Connected Papers graphs around HALO/BMAR; useful for related-work comple
 
 ---
 
-## Positioning sentence (paste-ready)
+## Positioning (rewrite in your own words)
 
-> Recent work jointly improves agent selection and communication *efficiency* (BMAR’s claim–evidence compression; GRADE’s gated communication; competence-aware role/topology activation). We instead treat the hierarchical **Distributor** as a first-class decision maker that jointly selects an Executor and constructs a **minimal-sufficient context package** from Planner outputs—optimizing *what* the executor sees, not only *whom* to call or *whether* to compress peer messages.
+The earlier paste-ready sentence was removed on 2026-12-24. It claimed the joint choice of executor and context, which AOrchestra already does.
+
+Points your own version should cover:
+
+1. Who already separates worker selection from planning (DeOrch).
+2. Who already picks executor and context together (AOrchestra).
+3. What neither one tested, after you have read both in full.
