@@ -2,22 +2,22 @@
 
 I do one step at a time, in order. I tick a box only when I did it myself and can explain it without notes.
 
-**Current step: 1**
+**Current step: 2**
 
 ## Step 1. Understand the idea
-- [ ] Read `research/guides/beginner_guide.md`, sections 1–3
-- [ ] Look up: LLM, prompt, token, context window, agent, tool use
-- [ ] Draw Planner → Distributor → Executor on paper
-- [ ] Write 5 sentences in my own words: what the Distributor decides, and why it matters
+- [✓] Read `research/guides/beginner_guide.md`, sections 1–3
+- [✓] Look up: LLM, prompt, token, context window, agent, tool use
+- [✓] Draw Planner → Distributor → Executor on paper
+- [✓] Write 5 sentences in my own words: what the Distributor decides, and why it matters
 
 **Done when:** I can explain the idea to a friend in 2 minutes.
 
 ## Step 2. Read the main papers
 For each paper, write half a page: problem, method, result, weakness, link to my idea.
-- [ ] ReAct (arXiv 2210.03629): a single agent
+- [✓] ReAct (arXiv 2210.03629): a single agent
 - [ ] D-CIPHER (2502.10931): planner and executors
 - [ ] AppWorld (2407.18901): the benchmark
-- [ ] AOrchestra (2602.03786): closest to my idea
+- [✓] AOrchestra (2602.03786): closest to my idea
 - [ ] What Do Additional Agents Buy? (2612.28759): evidence against my idea
 - [ ] What Survives Preregistered Testing in Multi-Agent Handoffs? (2612.04274): evidence against my idea
 
